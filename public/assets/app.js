@@ -1,11 +1,15 @@
-import { chooseLanguage, translate } from './i18n.js?v=3';
-import { assess, buildReport, detectHardware, detectWebRTC } from './diagnostics.js?v=3';
+import { chooseLanguage, translate } from './i18n.js?v=4';
+import { assess, buildReport, detectHardware, detectWebRTC } from './diagnostics.js?v=4';
 
 const $ = id => document.getElementById(id);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const pageLocale = document.documentElement.dataset.locale || 'en';
 let saved;
 try { saved = localStorage.getItem('envguard-language'); } catch {}
-let lang = chooseLanguage(location.search, saved, navigator.language);
+const explicitLang = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+let lang = pageLocale === 'zh'
+  ? (explicitLang === 'en' ? 'en' : 'zh')
+  : chooseLanguage(location.search, saved, navigator.language);
 const ref = new URLSearchParams(location.search).get('ref') || 'organic';
 const t = (key, vars) => translate(lang, key, vars);
 const CARD_IDS = ['ip', 'rtc', 'timezone', 'hardware'];
@@ -69,8 +73,13 @@ async function copy(text, button, { report = false } = {}) {
   $('report-text').select();
   return false;
 }
-function track(action) {
-  fetch('/api/event', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ref }) }).catch(() => {});
+function track(action, extra = {}) {
+  fetch('/api/event', {
+    method: 'POST',
+    keepalive: true,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action, ref, lang, page: location.pathname, ...extra })
+  }).catch(() => {});
 }
 function promoUrl(target, from) { return `/go/${target}?${new URLSearchParams({ from, ref })}`; }
 
@@ -243,6 +252,10 @@ async function runScan({ queue = false } = {}) {
   snapshot = fresh;
   scanning = false;
   if (rescanQueued) { runScan(); return; }
+  const outcome = assess(snapshot);
+  const scoreBucket = outcome.score === null ? 'incomplete' : outcome.score === 100 ? '100' : outcome.score >= 60 ? '60-99' : '0-59';
+  const issues = outcome.cards.filter(c => c.level === 'danger' || c.level === 'warn').map(c => c.id);
+  track('scan_complete', { scoreBucket, issues });
   transition(render);
 }
 const autoScan = () => runScan({ queue: true });
@@ -264,20 +277,42 @@ function applyLanguage() {
   $('lang-btn').setAttribute('aria-label', t('switchLabel'));
   $('cards').setAttribute('aria-label', t('checks'));
   $('report-text').setAttribute('aria-label', t('reportTitle'));
-  $('github-link').href = promoUrl('github', 'footer');
+  $('github-link').href = promoUrl('github', pageLocale === 'zh' ? 'zh-footer' : 'footer');
+  if (pageLocale !== 'zh') {
+    for (const link of document.querySelectorAll('.guide-links a')) {
+      const slug = link.getAttribute('href')?.replace(/^\/(zh\/)?|\/$/g, '');
+      if (slug) link.setAttribute('href', lang === 'zh' ? `/zh/${slug}/` : `/${slug}/`);
+    }
+  }
   if ($('report-dialog').open && dialogIsReport && result) $('report-text').value = buildReport(result, lang);
   render();
 }
 $('lang-btn').addEventListener('click', () => {
-  lang = lang === 'en' ? 'zh' : 'en';
-  try { localStorage.setItem('envguard-language', lang); } catch {}
+  const nextLang = lang === 'en' ? 'zh' : 'en';
+  try { localStorage.setItem('envguard-language', nextLang); } catch {}
+  const altSelector = nextLang === 'zh' ? 'link[rel="alternate"][hreflang="zh-CN"]' : 'link[rel="alternate"][hreflang="en"]';
+  const altHref = document.querySelector(altSelector)?.getAttribute('href') || (nextLang === 'zh' ? `${location.origin}/zh/` : `${location.origin}/`);
+  try {
+    const dest = new URL(altHref, location.origin);
+    if (dest.origin === location.origin && dest.pathname !== location.pathname) {
+      const currentRef = new URLSearchParams(location.search).get('ref');
+      if (currentRef) dest.searchParams.set('ref', currentRef);
+      location.href = dest.toString();
+      return;
+    }
+  } catch {}
+  lang = nextLang;
   const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url);
   transition(applyLanguage);
 });
 $('scan-btn').addEventListener('click', () => runScan());
-$('report-btn').addEventListener('click', () => { if (result) copy(buildReport(result, lang), $('report-btn'), { report: true }); });
+$('report-btn').addEventListener('click', async () => {
+  if (result && await copy(buildReport(result, lang), $('report-btn'), { report: true })) track('copy_report');
+});
 for (const btn of document.querySelectorAll('[data-copy]')) {
-  btn.addEventListener('click', () => copy(btn.dataset.copy, btn));
+  btn.addEventListener('click', async () => {
+    if (await copy(btn.dataset.copy, btn) && btn.dataset.track) track(btn.dataset.track);
+  });
 }
 $('close-dialog').addEventListener('click', () => $('report-dialog').close());
 // Clicking the dimmed backdrop closes the dialog; clicks on the dialog's own padding do not.

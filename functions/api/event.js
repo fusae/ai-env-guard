@@ -1,9 +1,33 @@
+const HIGH_INTENT_PREFIXES = ['copy_proxy_', 'copy_adspower_'];
+
+function isHighIntent(action) {
+  return action === 'copy' || HIGH_INTENT_PREFIXES.some(prefix => String(action || '').startsWith(prefix));
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
-  if (env.FEISHU_WEBHOOK_URL) {
-    try {
-      const body = await request.json();
-      const cf = request.cf || {};
+  try {
+    const body = await request.json();
+    const cf = request.cf || {};
+    const action = String(body.action || 'event').slice(0, 64);
+    const ref = String(body.ref || 'organic').slice(0, 64);
+    const page = String(body.page || '/').slice(0, 120);
+    const lang = String(body.lang || 'unknown').slice(0, 8);
+
+    // Privacy-safe structured funnel log (no IP, no ASN, no user-identifying data).
+    console.log(JSON.stringify({
+      type: 'funnel_event',
+      action,
+      page,
+      ref,
+      lang,
+      country: cf.country || 'Unknown',
+      scoreBucket: body.scoreBucket || undefined,
+      issues: Array.isArray(body.issues) ? body.issues.slice(0, 4) : undefined
+    }));
+
+    // Keep Feishu webhook focused on high-intent monetization actions.
+    if (env.FEISHU_WEBHOOK_URL && isHighIntent(action)) {
       context.waitUntil(
         fetch(env.FEISHU_WEBHOOK_URL, {
           method: 'POST',
@@ -11,12 +35,12 @@ export async function onRequestPost(context) {
           body: JSON.stringify({
             msg_type: 'text',
             content: {
-              text: `🎯 [复制专属折扣码] 动作: ${body.action || 'copy'} | 来源: ${body.ref || 'organic'} | 地区: ${cf.country || 'Unknown'}`
+              text: `🎯 [复制专属折扣码] 动作: ${action} | 页面: ${page} | 来源: ${ref} | 地区: ${cf.country || 'Unknown'}`
             }
           })
         }).catch(() => {})
       );
-    } catch (_) {}
-  }
+    }
+  } catch (_) {}
   return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json' } });
 }

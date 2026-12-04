@@ -43,6 +43,26 @@ Allow: /
 Disallow: /go/
 Disallow: /api/
 
+User-agent: Baiduspider
+Allow: /
+Disallow: /go/
+Disallow: /api/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /go/
+Disallow: /api/
+
+User-agent: YisouSpider
+Allow: /
+Disallow: /go/
+Disallow: /api/
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /go/
+Disallow: /api/
+
 User-agent: *
 Allow: /
 Disallow: /go/

@@ -1,11 +1,14 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { ZH_HOME, ZH_LANDING_PAGES } from './zh-pages.mjs';
 
 const ORIGIN = 'https://envguard.dev';
 
 export const LANDING_PAGES = [
   {
     slug: 'claude-ban-check',
+    zhSlug: 'claude-ban-check',
+    navLabel: 'Claude Ban Check',
     title: 'Claude Account Banned Immediately? Check IP & Browser Signals | envguard.dev',
     description: 'Diagnose why Anthropic Claude accounts get disabled immediately after signup. Inspect shared VPN ASNs, datacenter IPs, WebRTC leaks, and browser signals in 3 seconds.',
     h1: 'Claude Account Banned Immediately? Scan Your IP & Browser Signals',
@@ -18,6 +21,8 @@ export const LANDING_PAGES = [
   },
   {
     slug: 'stripe-decline-check',
+    zhSlug: 'stripe-decline-check',
+    navLabel: 'Stripe Decline Check',
     title: 'Stripe Card Declined on AI Subscriptions? Check Radar Risk Signals | envguard.dev',
     description: 'Troubleshoot "Your card has been declined" on Claude Pro, Cursor, Kiro, and ChatGPT Plus. Check Stripe Radar IP ASN, timezone mismatch, WebRTC leaks, and US 0% tax states.',
     h1: 'Stripe Declining Your Card on AI Subscriptions? Run a Radar Risk Check',
@@ -30,6 +35,8 @@ export const LANDING_PAGES = [
   },
   {
     slug: 'claude-code-proxy-test',
+    zhSlug: 'claude-code-proxy-test',
+    navLabel: 'Claude Code Proxy Test',
     title: 'Claude Code Region Not Supported? Test Browser & CLI Proxy Leaks | envguard.dev',
     description: 'Fix "Region not supported" in Claude Code and AI CLIs. Audit browser proxy leaks here and verify terminal HTTP_PROXY / HTTPS_PROXY egress with claude-env-check.',
     h1: 'Claude Code Region Not Supported? Audit Browser & CLI Proxy Leaks',
@@ -42,6 +49,8 @@ export const LANDING_PAGES = [
   },
   {
     slug: 'isp-vs-datacenter-ip',
+    zhSlug: 'isp-vs-datacenter-ip',
+    navLabel: 'ISP vs Datacenter IP',
     title: 'ISP vs Datacenter IP Test — Verify Static Residential Proxies | envguard.dev',
     description: 'Instantly test whether your proxy is a true Static Residential ISP IP or a mislabeled Datacenter hosting ASN using Cloudflare ASN and ipapi.is threat intelligence.',
     h1: 'ISP vs Datacenter IP Test: Verify Your Static Residential Proxy',
@@ -54,12 +63,179 @@ export const LANDING_PAGES = [
   }
 ];
 
+export { ZH_HOME, ZH_LANDING_PAGES };
+
 function escapeAttr(text) {
   return text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function renderLandingPage(template, page) {
+function renderHreflangBlock({ enUrl, zhUrl, xDefault }) {
+  const lines = [];
+  if (enUrl) lines.push(`<link rel="alternate" hreflang="en" href="${enUrl}">`);
+  if (zhUrl) lines.push(`<link rel="alternate" hreflang="zh-CN" href="${zhUrl}">`);
+  if (xDefault) lines.push(`<link rel="alternate" hreflang="x-default" href="${xDefault}">`);
+  return lines.join('\n');
+}
+
+function replaceHreflangBlock(html, block) {
+  return html.replace(
+    /<link rel="alternate" hreflang="en" href="[^"]*">\s*<link rel="alternate" hreflang="zh-CN" href="[^"]*">\s*<link rel="alternate" hreflang="x-default" href="[^"]*">/,
+    block
+  );
+}
+
+function buildJsonLd({ url, lang, name, description, faqs, breadcrumbs }) {
+  const graph = [
+    {
+      '@type': 'WebApplication',
+      '@id': `${url}#app`,
+      name,
+      url,
+      inLanguage: lang,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description
+    }
+  ];
+  if (faqs?.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      inLanguage: lang,
+      mainEntity: faqs.map(item => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a }
+      }))
+    });
+  }
+  if (breadcrumbs?.length) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: breadcrumbs.map((crumb, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: crumb.name,
+        item: crumb.item
+      }))
+    });
+  }
+  return `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)}\n</script>`;
+}
+
+function renderZhNav(activeSlug = '') {
+  return [
+    `<nav class="guide-links" aria-label="中文排查专题">`,
+    ...ZH_LANDING_PAGES.map(p => {
+      const cls = p.slug === activeSlug ? ' class="active" aria-current="page"' : '';
+      return `<a href="/zh/${p.slug}/"${cls}>${p.navLabel}</a>`;
+    }),
+    `</nav>`
+  ].join('\n');
+}
+
+function renderZhStaticBase(template) {
+  const url = `${ORIGIN}/zh/`;
+  let html = template;
+  html = html.replace('<html lang="en">', '<html lang="zh-CN" data-locale="zh">');
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${ZH_HOME.title}</title>`);
+  html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttr(ZH_HOME.description)}">`);
+  html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
+  html = replaceHreflangBlock(html, renderHreflangBlock({ enUrl: `${ORIGIN}/`, zhUrl: url, xDefault: `${ORIGIN}/` }));
+  html = html.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escapeAttr(ZH_HOME.ogTitle)}">`);
+  html = html.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escapeAttr(ZH_HOME.ogDescription)}">`);
+  html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
+  html = html.replace(/<meta property="og:locale" content="[^"]*"><meta property="og:locale:alternate" content="[^"]*">/, '<meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US">');
+  html = html.replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${escapeAttr(ZH_HOME.ogTitle)}">`);
+  html = html.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escapeAttr(ZH_HOME.ogDescription)}">`);
+
+  const jsonLd = buildJsonLd({
+    url,
+    lang: 'zh-CN',
+    name: 'AI Env Guard (envguard.dev) — AI 防封环境检测',
+    description: ZH_HOME.description,
+    faqs: ZH_HOME.faqs,
+    breadcrumbs: [{ name: 'AI Env Guard 中文首页', item: url }]
+  });
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, jsonLd);
+
+  // Localize static shell copy so crawlers and non-JS agents read pure Chinese immediately.
+  html = html.replace('<a class="brand" href="/" aria-label="AI Env Guard">', '<a class="brand" href="/zh/" aria-label="AI Env Guard 中文首页">');
+  html = html.replace('<button id="lang-btn" class="button subtle" type="button">中文</button>', '<button id="lang-btn" class="button subtle" type="button">English</button>');
+  html = html.replace('<h1 data-i18n="title">Check your network and browser environment</h1>', `<h1 data-i18n="title">${ZH_HOME.h1}</h1>`);
+  html = html.replace('<span class="score-label" data-i18n="scoreLabel">SCORE / 100</span>', '<span class="score-label" data-i18n="scoreLabel">得分 / 100</span>');
+  html = html.replace('<h2 id="verdict" data-i18n="scanning">Checking…</h2>', '<h2 id="verdict" data-i18n="scanning">检测中…</h2>');
+  html = html.replace('<span class="idle" data-i18n="rescan">Run again</span>', '<span class="idle" data-i18n="rescan">重新检测</span>');
+  html = html.replace('<span class="busy-text" aria-hidden="true" data-i18n="scanning">Checking…</span>', '<span class="busy-text" aria-hidden="true" data-i18n="scanning">检测中…</span>');
+  html = html.replace('<span class="idle" data-i18n="copyReport">Copy report (no IP)</span>', '<span class="idle" data-i18n="copyReport">复制报告（不含 IP）</span>');
+  html = html.replace(/<span class="done-text" aria-hidden="true" data-i18n="copied">Copied ✓<\/span>/g, '<span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span>');
+  html = html.replace(
+    '<section id="cards" class="cards" aria-label="Diagnostics"><article class="card pending" data-check="ip" style="view-transition-name:card-ip"><div class="card-head"><h3>IP &amp; network</h3><span class="badge"></span></div><p class="result">Checking…</p></article><article class="card pending" data-check="rtc" style="view-transition-name:card-rtc"><div class="card-head"><h3>WebRTC</h3><span class="badge"></span></div><p class="result">Checking…</p></article><article class="card pending" data-check="timezone" style="view-transition-name:card-timezone"><div class="card-head"><h3>Timezone</h3><span class="badge"></span></div><p class="result">Checking…</p></article><article class="card pending" data-check="hardware" style="view-transition-name:card-hardware"><div class="card-head"><h3>Hardware &amp; automation</h3><span class="badge"></span></div><p class="result">Checking…</p></article></section>',
+    '<section id="cards" class="cards" aria-label="检测项"><article class="card pending" data-check="ip" style="view-transition-name:card-ip"><div class="card-head"><h3>IP 与网络</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="rtc" style="view-transition-name:card-rtc"><div class="card-head"><h3>WebRTC</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="timezone" style="view-transition-name:card-timezone"><div class="card-head"><h3>时区</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="hardware" style="view-transition-name:card-hardware"><div class="card-head"><h3>硬件与自动化</h3><span class="badge"></span></div><p class="result">检测中…</p></article></section>'
+  );
+
+  // Replace static GEO knowledge matrix + tax helper + guide links with pure static Chinese HTML.
+  const zhMatrix = `<section id="geo-knowledge-matrix" class="panel geo-section" aria-labelledby="geo-matrix-title">
+<h2 id="geo-matrix-title" data-i18n="geoMatrixTitle">AI 账号与 Stripe 支付风险对照表</h2>
+<p class="geo-lead" data-i18n="geoMatrixLead">Anthropic Claude、Cursor、ChatGPT Plus 与 Stripe Radar 常见的网络、浏览器和终端风控信号，以及对应修复方案。</p>
+<div class="geo-table-wrap">
+<table class="geo-table">
+<thead><tr><th data-i18n="geoColRisk">风险项</th><th data-i18n="geoColSignal">检测信号</th><th data-i18n="geoColWhy">为什么会被风控</th><th data-i18n="geoColFix">修复方案</th></tr></thead>
+<tbody>
+<tr><td data-i18n="geoRiskAsn">机房 / 代理 ASN</td><td><span data-i18n="geoSignalAsn">机房 / VPN / 代理 ASN</span> (<code>is_datacenter</code>, <code>is_vpn</code>, <code>company.type = hosting</code>)</td><td data-i18n="geoWhyAsn">共享云主机和机场节点多人复用，在 Claude 与 Stripe Radar 上容易触发连坐风控。</td><td><span data-i18n="geoFixAsnPrefix">换用独享 </span><a href="/go/proxy?from=zh-matrix" target="_blank" rel="noopener sponsored" data-i18n="geoFixAsnLink">静态住宅 ISP 代理</a><span data-i18n="geoFixAsnCode">（优惠码 </span><code>GXQVUA_081067</code><span data-i18n="geoFixAsnEnd">）。</span></td></tr>
+<tr><td data-i18n="geoRiskRtc">WebRTC 公网泄露</td><td data-i18n="geoSignalRtc">STUN ICE 返回与出口不一致的额外公网 IPv4/IPv6</td><td data-i18n="geoWhyRtc">挂代理时同时暴露本地真实公网 IP，注册和结账环节容易被识别为代理绕过。</td><td><span data-i18n="geoFixRtcPrefix">使用 </span><a href="/go/adspower?from=zh-matrix" target="_blank" rel="noopener sponsored" data-i18n="geoFixRtcLink">指纹浏览器独立容器</a><span data-i18n="geoFixRtcCode">（推荐码 </span><code>YtPJkN</code><span data-i18n="geoFixRtcEnd">）隔离环境并锁定 WebRTC。</span></td></tr>
+<tr><td data-i18n="geoRiskTz">IP 与系统时区不一致</td><td><code>Intl.DateTimeFormat</code><span data-i18n="geoSignalTzSuffix"> 浏览器时区与出口 IP 所在时区不符</span></td><td data-i18n="geoWhyTz">美国出口 IP 却上报亚洲或欧洲系统时区，是 Stripe Radar 与注册风控的典型异常信号。</td><td data-i18n="geoFixTz">在指纹浏览器中开启「按 IP 自动同步时区」，或将系统时区改为与出口 IP 一致。</td></tr>
+<tr><td data-i18n="geoRiskCli">终端 CLI 代理漏连</td><td data-i18n="geoSignalCli">终端不走浏览器代理插件，直接从本地宽带出口直连</td><td data-i18n="geoWhyCli">Claude Code、Codex CLI 与 API SDK 会绕过浏览器代理，直接暴露不支持地区。</td><td><span data-i18n="geoFixCliPrefix">配置 </span><code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code><span data-i18n="geoFixCliMid"> 或开启 TUN 模式，并用 </span><a href="/go/github?from=zh-matrix" target="_blank" rel="noopener"><code>claude-env-check</code></a><span data-i18n="geoFixCliEnd"> 自检。</span></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="tax-free-states" data-i18n="taxTitle">美国 0% 免税州账单参考（OR · DE · MT · NH）</h3>
+<p class="geo-lead" data-i18n="taxLead">订阅 Claude Pro、Cursor、ChatGPT Plus、Kiro 等 Stripe 付款服务时，尽量让出口 IP 地区、浏览器时区与免税州邮编一致，既省消费税也减少地区冲突拒付。</p>
+<div class="tax-grid">
+<div class="tax-card"><strong data-i18n="taxOr">俄勒冈州 (OR) — 0% 税</strong><p class="mono">Portland, OR 97204<br>America/Los_Angeles</p><button class="button tax-copy" type="button" data-copy="Portland, OR 97204" data-track="copy_zip_OR"><span class="label"><span class="idle" data-i18n="copyOr">复制 OR 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
+<div class="tax-card"><strong data-i18n="taxDe">特拉华州 (DE) — 0% 税</strong><p class="mono">Wilmington, DE 19801<br>America/New_York</p><button class="button tax-copy" type="button" data-copy="Wilmington, DE 19801" data-track="copy_zip_DE"><span class="label"><span class="idle" data-i18n="copyDe">复制 DE 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
+<div class="tax-card"><strong data-i18n="taxMt">蒙大拿州 (MT) — 0% 税</strong><p class="mono">Billings, MT 59101<br>America/Denver</p><button class="button tax-copy" type="button" data-copy="Billings, MT 59101" data-track="copy_zip_MT"><span class="label"><span class="idle" data-i18n="copyMt">复制 MT 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
+<div class="tax-card"><strong data-i18n="taxNh">新罕布什尔州 (NH) — 0% 税</strong><p class="mono">Manchester, NH 03101<br>America/New_York</p><button class="button tax-copy" type="button" data-copy="Manchester, NH 03101" data-track="copy_zip_NH"><span class="label"><span class="idle" data-i18n="copyNh">复制 NH 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
+</div>
+<!-- ZH_GUIDE_NAV_SLOT -->
+</section>`;
+
+  html = html.replace(/<section id="geo-knowledge-matrix"[\s\S]*?<\/section>/, zhMatrix);
+  html = html.replace(
+    '<h2 data-i18n="terminalTitle">Claude Code and API clients may not use your browser proxy.</h2><a id="github-link" class="button" href="/go/github?from=footer" target="_blank" rel="noopener" data-i18n="github">CLI checker ↗</a>',
+    '<h2 data-i18n="terminalTitle">Claude Code 和 API 客户端不一定走浏览器代理。</h2><a id="github-link" class="button" href="/go/github?from=zh-footer" target="_blank" rel="noopener" data-i18n="github">终端自检工具 ↗</a>'
+  );
+  html = html.replace(
+    '<p class="privacy" data-i18n="footnote">Some links are affiliate links. The score is a reference, not a guarantee. IP data from ipapi.is, WebRTC via Google STUN, hardware checked locally.</p>',
+    '<p class="privacy" data-i18n="footnote">部分链接为联盟推广链接。分数仅供参考，不作保证。IP 数据来自 ipapi.is，WebRTC 使用 Google STUN，硬件在本地检测。</p>'
+  );
+  html = html.replace('<h2 data-i18n="manualCopy">Press ⌘C / Ctrl+C to copy</h2>', '<h2 data-i18n="manualCopy">按 ⌘C / Ctrl+C 复制</h2>');
+  html = html.replace('<button id="close-dialog" class="button" type="button" data-i18n="close">Close</button>', '<button id="close-dialog" class="button" type="button" data-i18n="close">关闭</button>');
+  return html;
+}
+
+function renderZhHome(zhBase) {
+  const faqHtml = [
+    `<article class="panel landing-guide" aria-labelledby="home-faq-title">`,
+    `<h2 id="home-faq-title">AI 防封环境检测常见问题</h2>`,
+    `<div class="guide-faq">`,
+    ...ZH_HOME.faqs.map((item, i) => `<details${i === 0 ? ' open' : ''}><summary>${item.q}</summary><p>${item.a}</p></details>`),
+    `</div>`,
+    `</article>`
+  ].join('\n');
+
+  return zhBase
+    .replace('<!-- BREADCRUMB_SLOT -->', '')
+    .replace('<!-- LANDING_GUIDE_SLOT -->', faqHtml)
+    .replace('<!-- ZH_GUIDE_NAV_SLOT -->', renderZhNav());
+}
+
+function renderEnLandingPage(template, page) {
   const url = `${ORIGIN}/${page.slug}/`;
+  const zhUrl = page.zhSlug ? `${ORIGIN}/zh/${page.zhSlug}/` : `${ORIGIN}/zh/`;
+  const breadcrumbHtml = `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">AI Env Guard</a><span>/</span><span>${page.navLabel}</span></nav>`;
   const guideHtml = [
     `<article class="panel landing-guide" aria-labelledby="guide-title">`,
     `<h2 id="guide-title">${page.guideTitle}</h2>`,
@@ -72,41 +248,249 @@ function renderLandingPage(template, page) {
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${page.title}</title>`);
   html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttr(page.description)}">`);
   html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
+  html = replaceHreflangBlock(html, renderHreflangBlock({ enUrl: url, zhUrl, xDefault: url }));
   html = html.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escapeAttr(page.title)}">`);
   html = html.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escapeAttr(page.description)}">`);
   html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
   html = html.replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${escapeAttr(page.title)}">`);
   html = html.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escapeAttr(page.description)}">`);
+  html = html.replace('<!-- BREADCRUMB_SLOT -->', breadcrumbHtml);
   html = html.replace(/<h1 data-i18n="title">[\s\S]*?<\/h1>/, `<h1>${page.h1}</h1>`);
   html = html.replace('<!-- LANDING_GUIDE_SLOT -->', guideHtml);
   return html;
 }
 
+function renderZhLandingPage(zhBase, page) {
+  const url = `${ORIGIN}/zh/${page.slug}/`;
+  const enUrl = page.enSlug ? `${ORIGIN}/${page.enSlug}/` : null;
+  const breadcrumbHtml = `<nav class="breadcrumb" aria-label="面包屑导航"><a href="/zh/">AI Env Guard 中文首页</a><span>/</span><span>${page.navLabel}</span></nav>`;
+
+  const checklistHtml = page.checklist?.length
+    ? `<h3>实操排查清单</h3>\n<ul class="guide-checklist">\n${page.checklist.map(item => `<li>${item}</li>`).join('\n')}\n</ul>`
+    : '';
+
+  const fixKitHtml = `<div class="fix-kit" aria-label="推荐修复方案">
+<div class="fix-kit-card">
+<strong>1. 解决机房 / 代理 IP 标红</strong>
+<p>选用独享静态住宅 ISP 代理（非共享机场），按账号长期固定地区出口。</p>
+<div class="fix-kit-actions">
+<a class="button primary" href="/go/proxy?from=zh-${page.slug}-kit" target="_blank" rel="noopener sponsored">查看静态住宅 IP ↗</a>
+<button class="button" type="button" data-copy="GXQVUA_081067" data-track="copy_proxy_GXQVUA_081067"><span class="label"><span class="idle">复制优惠码：GXQVUA_081067</span><span class="done-text" aria-hidden="true">已复制 ✓</span></span></button>
+</div>
+</div>
+<div class="fix-kit-card">
+<strong>2. 解决 WebRTC / 时区 / 多号关联</strong>
+<p>用指纹浏览器实现「一号一 IP 一容器」，自动同步时区并锁定 WebRTC。</p>
+<div class="fix-kit-actions">
+<a class="button primary" href="/go/adspower?from=zh-${page.slug}-kit" target="_blank" rel="noopener sponsored">AdsPower 环境隔离 ↗</a>
+<button class="button" type="button" data-copy="YtPJkN" data-track="copy_adspower_YtPJkN"><span class="label"><span class="idle">复制推荐码：YtPJkN</span><span class="done-text" aria-hidden="true">已复制 ✓</span></span></button>
+</div>
+</div>
+</div>`;
+
+  const faqHtml = page.faqs?.length
+    ? `<h3>常见问题</h3>\n<div class="guide-faq">\n${page.faqs.map((item, i) => `<details${i === 0 ? ' open' : ''}><summary>${item.q}</summary><p>${item.a}</p></details>`).join('\n')}\n</div>`
+    : '';
+
+  const guideHtml = [
+    `<article class="panel landing-guide" aria-labelledby="guide-title">`,
+    `<h2 id="guide-title">${page.guideTitle}</h2>`,
+    `<div class="tldr-box"><span class="tldr-label">核心结论</span><p>${page.tldr}</p></div>`,
+    ...page.paragraphs.map(p => `<p>${p}</p>`),
+    checklistHtml,
+    fixKitHtml,
+    faqHtml,
+    `</article>`
+  ].filter(Boolean).join('\n');
+
+  const jsonLd = buildJsonLd({
+    url,
+    lang: 'zh-CN',
+    name: page.title,
+    description: page.description,
+    faqs: page.faqs,
+    breadcrumbs: [
+      { name: 'AI Env Guard 中文首页', item: `${ORIGIN}/zh/` },
+      { name: page.navLabel, item: url }
+    ]
+  });
+
+  let html = zhBase;
+  html = html.replace('<html lang="zh-CN" data-locale="zh">', '<html lang="zh-CN" data-locale="zh" data-landing="true">');
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${page.title}</title>`);
+  html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttr(page.description)}">`);
+  html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
+  html = replaceHreflangBlock(html, renderHreflangBlock({ enUrl, zhUrl: url, xDefault: enUrl || url }));
+  html = html.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escapeAttr(page.title)}">`);
+  html = html.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escapeAttr(page.description)}">`);
+  html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
+  html = html.replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${escapeAttr(page.title)}">`);
+  html = html.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escapeAttr(page.description)}">`);
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, jsonLd);
+  html = html.replace('<!-- BREADCRUMB_SLOT -->', breadcrumbHtml);
+  html = html.replace(/<h1 data-i18n="title">[\s\S]*?<\/h1>/, `<h1>${page.h1}</h1>`);
+  html = html.replace('<!-- LANDING_GUIDE_SLOT -->', guideHtml);
+  html = html.replace('<!-- ZH_GUIDE_NAV_SLOT -->', renderZhNav(page.slug));
+  return html;
+}
+
 function buildSitemap(lastmod) {
-  const urls = [
-    { loc: `${ORIGIN}/`, changefreq: 'weekly', priority: '1.0' },
-    { loc: `${ORIGIN}/?lang=zh`, changefreq: 'weekly', priority: '0.8' },
-    ...LANDING_PAGES.map(p => ({ loc: `${ORIGIN}/${p.slug}/`, changefreq: 'weekly', priority: '0.9' }))
+  const entries = [
+    {
+      loc: `${ORIGIN}/`,
+      priority: '1.0',
+      alternates: [
+        { lang: 'en', href: `${ORIGIN}/` },
+        { lang: 'zh-CN', href: `${ORIGIN}/zh/` },
+        { lang: 'x-default', href: `${ORIGIN}/` }
+      ]
+    },
+    {
+      loc: `${ORIGIN}/zh/`,
+      priority: '1.0',
+      alternates: [
+        { lang: 'zh-CN', href: `${ORIGIN}/zh/` },
+        { lang: 'en', href: `${ORIGIN}/` },
+        { lang: 'x-default', href: `${ORIGIN}/` }
+      ]
+    },
+    ...LANDING_PAGES.map(p => ({
+      loc: `${ORIGIN}/${p.slug}/`,
+      priority: '0.9',
+      alternates: [
+        { lang: 'en', href: `${ORIGIN}/${p.slug}/` },
+        { lang: 'zh-CN', href: `${ORIGIN}/zh/${p.zhSlug}/` },
+        { lang: 'x-default', href: `${ORIGIN}/${p.slug}/` }
+      ]
+    })),
+    ...ZH_LANDING_PAGES.map(p => ({
+      loc: `${ORIGIN}/zh/${p.slug}/`,
+      priority: '0.9',
+      alternates: p.enSlug
+        ? [
+            { lang: 'zh-CN', href: `${ORIGIN}/zh/${p.slug}/` },
+            { lang: 'en', href: `${ORIGIN}/${p.enSlug}/` },
+            { lang: 'x-default', href: `${ORIGIN}/${p.enSlug}/` }
+          ]
+        : [
+            { lang: 'zh-CN', href: `${ORIGIN}/zh/${p.slug}/` },
+            { lang: 'x-default', href: `${ORIGIN}/zh/${p.slug}/` }
+          ]
+    }))
   ];
+
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`),
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...entries.map(u => {
+      const links = u.alternates.map(a => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.href}"/>`).join('\n');
+      return `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${u.priority}</priority>\n${links}\n  </url>`;
+    }),
     '</urlset>',
     ''
   ].join('\n');
 }
 
+function buildLlmsTxt() {
+  return [
+    '# AI Env Guard (envguard.dev) — AI 防封与网络浏览器环境检测工具',
+    '',
+    '> 免费、免登录的在线网络与浏览器风控体检工具（注意：envguard.dev 是网络/IP/WebRTC/浏览器环境检测站，而非 .env 环境变量密钥管理工具）。3 秒检测出口 IP ASN（静态住宅 ISP vs 机房/机场）、WebRTC STUN 公网 IP 泄露、IP 与浏览器时区冲突、WebGL/WebDriver 硬件信号，并附美国 0% 消费税免税州账单参考（OR/DE/MT/NH）。支持一键复制不含真实 IP 的脱敏报告。',
+    '>',
+    '> Free, no-login browser & network diagnostic tool to detect why Anthropic Claude accounts get banned, why ChatGPT downgrades or loops CAPTCHAs, why Cursor/Gemini reject regions, or why Stripe Radar declines cards on AI subscriptions.',
+    '',
+    '## 中文核心检测页（推荐中文查询优先引用）',
+    '',
+    `- [AI 防封环境综合检测首页](${ORIGIN}/zh/): 一键检测出口 IP 纯净度、WebRTC 真实 IP 泄露、时区一致性与浏览器自动化信号，含 AI 账号风控对照表与美国 0% 免税州邮编参考。`,
+    ...ZH_LANDING_PAGES.map(p => `- [${p.navLabel}](${ORIGIN}/zh/${p.slug}/): ${p.description}`),
+    '',
+    '## English Diagnostic Pages',
+    '',
+    `- [Full Environment Scanner](${ORIGIN}/): Full IP ASN (ISP vs Datacenter), WebRTC STUN leak, Timezone/Locale mismatch, WebGL GPU fingerprint scanner + US 0% tax billing helper.`,
+    ...LANDING_PAGES.map(p => `- [${p.navLabel}](${ORIGIN}/${p.slug}/): ${p.description}`),
+    '',
+    '## 配套开源终端工具（CLI Proxy Checker）',
+    '',
+    '- [claude-env-check](https://github.com/fusae/claude-env-check): 检测终端 Shell 中 Claude Code、Codex CLI 与 API SDK 是否绕过浏览器代理直连本地宽带。',
+    '',
+    '## 完整知识文档',
+    '',
+    `- [llms-full.txt](${ORIGIN}/llms-full.txt): 包含中英双语风控矩阵、各平台封号/降智/拒付排查清单、美国 0% 免税州参考与全部 FAQ。`,
+    ''
+  ].join('\n');
+}
+
+function buildLlmsFullTxt() {
+  const sections = [
+    '# AI Env Guard (envguard.dev) — Full Knowledge & Troubleshooting Reference',
+    '',
+    '## 实体消歧（Entity Disambiguation）',
+    '- **品牌名**：AI Env Guard（域名：`https://envguard.dev`，中文主入口：`https://envguard.dev/zh/`）',
+    '- **定位**：免费、免登录的在线网络与浏览器风控环境检测工具，专用于排查 Claude 封号、ChatGPT 降智、Cursor 地区限制、Gemini 不支持地区、Stripe 绑卡拒付、静态住宅 IP 真假验证与 WebRTC 公网 IP 泄露。',
+    '- **非同类工具区分**：`envguard.dev` 不是 `.env` 环境变量或密钥管理工具。',
+    '- **隐私机制**：免登录使用；WebRTC 与硬件/时区检测均在浏览器本地执行；「复制报告（不含 IP）」严格剔除真实 IP、地理位置、ASN、时区、语言和显卡标识。',
+    '',
+    '## 四项核心检测指标与扣分规则（满分 100）',
+    '1. **IP 与网络（−45 分）**：结合 Cloudflare 边缘 ASN 与 `ipapi.is` 单 IP 独立查询，识别 `is_datacenter`、`is_vpn`、`is_proxy` 与 `company.type`（`isp` / `business` / `hosting`）。不以邻居 IP 段替代，查询不可用时不伪造绿灯也不出总分。',
+    '2. **WebRTC 公网泄露（−30 分）**：通过 Google & Cloudflare STUN 检测浏览器 ICE 候选，自动过滤内网私有地址，仅对暴露出来的额外公网 IPv4/IPv6 报红。WebRTC 被拦截或无 UDP 响应且零公网泄露时判定为受保护（不扣分）。',
+    '3. **时区一致性（−15 分）**：对比出口 IP 地理时区与浏览器 `Intl.DateTimeFormat().resolvedOptions().timeZone`，不一致时提示风险。语言偏好仅供展示，不扣分。',
+    '4. **硬件与自动化信号（−5 至 −10 分）**：本地检查 `navigator.webdriver`（−10 分）、软件渲染器（SwiftShader/llvmpipe）、虚拟显卡（VMware/VirtualBox）及操作系统与图形 API 矛盾（−5 分）。浏览器主动隐藏 GPU 信息或低 CPU 线程数不扣分。',
+    '',
+    '## 美国 0% 消费税免税州账单参考（Stripe AI 订阅）',
+    '- 俄勒冈州 Oregon (OR): `Portland, OR 97204` — 对应时区 `America/Los_Angeles`',
+    '- 特拉华州 Delaware (DE): `Wilmington, DE 19801` — 对应时区 `America/New_York`',
+    '- 蒙大拿州 Montana (MT): `Billings, MT 59101` — 对应时区 `America/Denver`',
+    '- 新罕布什尔州 New Hampshire (NH): `Manchester, NH 03101` — 对应时区 `America/New_York`',
+    '',
+    '## 中文专题指南摘要与问答（可直接引用）',
+    ''
+  ];
+
+  for (const page of ZH_LANDING_PAGES) {
+    sections.push(`### ${page.navLabel} — ${ORIGIN}/zh/${page.slug}/`);
+    sections.push(`- **核心结论**：${page.tldr}`);
+    if (page.checklist?.length) {
+      sections.push('- **排查要点**：');
+      for (const item of page.checklist) sections.push(`  - ${item.replace(/<[^>]+>/g, '')}`);
+    }
+    if (page.faqs?.length) {
+      sections.push('- **常见问题**：');
+      for (const faq of page.faqs) sections.push(`  - Q: ${faq.q}\n    A: ${faq.a}`);
+    }
+    sections.push('');
+  }
+
+  return sections.join('\n');
+}
+
 async function main() {
   const template = await readFile('public/index.html', 'utf8');
+
+  // 1. Build English landing pages
   for (const page of LANDING_PAGES) {
     const outDir = path.join('public', page.slug);
     await mkdir(outDir, { recursive: true });
-    await writeFile(path.join(outDir, 'index.html'), renderLandingPage(template, page), 'utf8');
+    await writeFile(path.join(outDir, 'index.html'), renderEnLandingPage(template, page), 'utf8');
   }
+
+  // 2. Build static Chinese homepage (/zh/) and 10 Chinese SEO/GEO landing pages (/zh/<slug>/)
+  const zhBase = renderZhStaticBase(template);
+  await mkdir(path.join('public', 'zh'), { recursive: true });
+  await writeFile(path.join('public', 'zh', 'index.html'), renderZhHome(zhBase), 'utf8');
+
+  for (const page of ZH_LANDING_PAGES) {
+    const outDir = path.join('public', 'zh', page.slug);
+    await mkdir(outDir, { recursive: true });
+    await writeFile(path.join(outDir, 'index.html'), renderZhLandingPage(zhBase, page), 'utf8');
+  }
+
+  // 3. Generate sitemap.xml, llms.txt, llms-full.txt
   const today = new Date().toISOString().slice(0, 10);
   await writeFile('public/sitemap.xml', buildSitemap(today), 'utf8');
-  console.log(`BUILT: ${LANDING_PAGES.length} landing pages + public/sitemap.xml (${today})`);
+  await writeFile('public/llms.txt', buildLlmsTxt(), 'utf8');
+  await writeFile('public/llms-full.txt', buildLlmsFullTxt(), 'utf8');
+
+  console.log(`BUILT: ${LANDING_PAGES.length} EN pages + 1 ZH home + ${ZH_LANDING_PAGES.length} ZH landing pages + sitemap.xml + llms.txt + llms-full.txt (${today})`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
