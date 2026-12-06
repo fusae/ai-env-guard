@@ -1,6 +1,6 @@
-import { chooseLanguage, translate } from './i18n.js?v=5';
-import { assess, buildReport, detectHardware, detectWebRTC } from './diagnostics.js?v=5';
-import { buildActionPlan, buildScorecardModel, renderScorecardCanvas } from './scorecard.js?v=5';
+import { chooseLanguage, translate } from './i18n.js?v=6';
+import { assess, buildReport, detectHardware, detectWebRTC } from './diagnostics.js?v=6';
+import { buildActionPlan, buildScorecardModel, renderScorecardCanvas } from './scorecard.js?v=6';
 
 const $ = id => document.getElementById(id);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -334,7 +334,7 @@ async function openScorecard() {
   const dataUrl = canvas.toDataURL('image/png');
   $('card-preview').src = dataUrl;
   $('download-card-btn').href = dataUrl;
-  $('download-card-btn').download = `envguard-score-${model.scoreValue ?? 'na'}-${lang}.png`;
+  $('download-card-btn').download = `envguard-result-${model.scoreValue ?? 'na'}-${lang}.png`;
   cardBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = ''; }
   if (cardBlob) {

@@ -170,7 +170,7 @@ function renderZhStaticBase(template) {
   html = html.replace('<span class="idle" data-i18n="rescan">Run again</span>', '<span class="idle" data-i18n="rescan">重新检测</span>');
   html = html.replace('<span class="busy-text" aria-hidden="true" data-i18n="scanning">Checking…</span>', '<span class="busy-text" aria-hidden="true" data-i18n="scanning">检测中…</span>');
   html = html.replace('<span class="idle" data-i18n="copyReport">Copy report (no IP)</span>', '<span class="idle" data-i18n="copyReport">复制报告（不含 IP）</span>');
-  html = html.replace('<span class="idle" data-i18n="saveCard">Scorecard image (PNG)</span>', '<span class="idle" data-i18n="saveCard">生成成绩单图</span>');
+  html = html.replace('<span class="idle" data-i18n="saveCard">Share image (no IP)</span>', '<span class="idle" data-i18n="saveCard">分享结果图（不含 IP）</span>');
   html = html.replace('<span class="done-text" aria-hidden="true" data-i18n="cardSaved">Ready ✓</span>', '<span class="done-text" aria-hidden="true" data-i18n="cardSaved">已生成 ✓</span>');
   html = html.replace(/<span class="done-text" aria-hidden="true" data-i18n="copied">Copied ✓<\/span>/g, '<span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span>');
   html = html.replace(
@@ -215,9 +215,9 @@ function renderZhStaticBase(template) {
   );
   html = html.replace('<h2 data-i18n="manualCopy">Press ⌘C / Ctrl+C to copy</h2>', '<h2 data-i18n="manualCopy">按 ⌘C / Ctrl+C 复制</h2>');
   html = html.replace('<button id="close-dialog" class="button" type="button" data-i18n="close">Close</button>', '<button id="close-dialog" class="button" type="button" data-i18n="close">关闭</button>');
-  html = html.replace('<h2 data-i18n="cardDialogTitle">Privacy-safe scorecard image</h2>', '<h2 data-i18n="cardDialogTitle">脱敏体检成绩单（PNG）</h2>');
-  html = html.replace('<p class="muted" data-i18n="cardDialogHint">IP, ASN, timezone, and hardware IDs are stripped — safe to share in group chats or forums.</p>', '<p class="muted" data-i18n="cardDialogHint">已自动剔除真实 IP、ASN、地区、时区与显卡标识，可直接发微信群、TG 群或论坛求助/晒分。</p>');
-  html = html.replace('<a id="download-card-btn" class="button primary" download="ai-env-guard-scorecard.png" data-i18n="downloadPng">Download PNG</a>', '<a id="download-card-btn" class="button primary" download="ai-env-guard-scorecard.png" data-i18n="downloadPng">下载 PNG 图片</a>');
+  html = html.replace('<h2 data-i18n="cardDialogTitle">Share result image (no IP)</h2>', '<h2 data-i18n="cardDialogTitle">分享检测结果图（不含 IP）</h2>');
+  html = html.replace('<p class="muted" data-i18n="cardDialogHint">Real IP, location, timezone and hardware IDs are hidden — safe to share in chats or forums.</p>', '<p class="muted" data-i18n="cardDialogHint">已自动隐藏真实 IP、地区、时区与设备标识，可直接发群求助或分享给朋友。</p>');
+  html = html.replace('<a id="download-card-btn" class="button primary" download="ai-env-guard-result.png" data-i18n="downloadPng">Save image</a>', '<a id="download-card-btn" class="button primary" download="ai-env-guard-result.png" data-i18n="downloadPng">保存图片</a>');
   html = html.replace('<span class="idle" data-i18n="copyImage">Copy image</span>', '<span class="idle" data-i18n="copyImage">复制图片</span>');
   html = html.replace('<span class="done-text" aria-hidden="true" data-i18n="imageCopied">Image copied ✓</span>', '<span class="done-text" aria-hidden="true" data-i18n="imageCopied">图片已复制 ✓</span>');
   html = html.replace('<button id="close-card-dialog" class="button subtle" type="button" data-i18n="close">Close</button>', '<button id="close-card-dialog" class="button subtle" type="button" data-i18n="close">关闭</button>');
