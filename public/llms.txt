@@ -17,6 +17,11 @@
 - [WebRTC 泄露检测](https://envguard.dev/zh/webrtc-ip-leak-test/): 免费在线测试浏览器是否存在 WebRTC STUN 公网 IP 泄露。解析为什么开启 HTTP/SOCKS 代理仍会暴露真实宽带 IP，以及 Chrome 与指纹浏览器彻底关闭方法。
 - [机场/代理纯净度检测](https://envguard.dev/zh/proxy-purity-check/): 3 秒免费测试你的机场节点、VPN 或代理 IP 纯净度：检测 ASN 归属、机房/代理风险标记、WebRTC 泄露与时区匹配度，告别多人共享连坐封号。
 - [浏览器指纹防关联检测](https://envguard.dev/zh/fingerprint-browser-check/): 免费检测当前浏览器是否存在自动化 WebDriver 标记、虚拟显卡/软件渲染、时区与 IP 冲突及 WebRTC 泄露，排查多账号关联封号风险。
+- [Claude 报错 Account Disabled](https://envguard.dev/zh/claude-account-disabled/): 遇到 Claude 报错 Your account has been disabled（账号已停用）？3 秒排查共享机房 ASN、WebRTC 公网泄露、跨区登录与多号关联，避免换号重蹈覆辙。
+- [OpenAI/Codex 403 地区限制](https://envguard.dev/zh/openai-unsupported-region/): 调用 OpenAI API、Codex CLI 或登录 ChatGPT 时遇到 403 unsupported_country_region_territory？3 秒排查浏览器代理、终端环境变量、IPv6 旁路与机房 IP 风险。
+- [Stripe 报错 Card Declined](https://envguard.dev/zh/stripe-card-declined/): 订阅 Claude Pro、ChatGPT Plus、Cursor 时 Stripe 提示 Your card has been declined？3 秒检测机房 IP、WebRTC 泄露、时区冲突与美国 0% 免税州邮编一致性。
+- [美国 0% 免税州邮编速查](https://envguard.dev/zh/us-tax-free-zip/): 一键复制美国 4 大 0% 消费税免税州邮编与标准时区（俄勒冈 OR 97204、特拉华 DE 19801、蒙大拿 MT 59101、新罕布什尔 NH 03101），同步检测 Claude / ChatGPT / Cursor Stripe 绑卡环境。
+- [ChatGPT 无限验证与降智](https://envguard.dev/zh/chatgpt-captcha-loop/): ChatGPT 每次发消息都弹 Cloudflare / Arkose 人机验证，或者 Plus 账号突然变笨被降智？3 秒免费检测出口 IP 机房 ASN、WebRTC 泄露与浏览器指纹信号。
 
 ## English Diagnostic Pages
 

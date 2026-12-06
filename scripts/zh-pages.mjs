@@ -374,5 +374,175 @@ export const ZH_LANDING_PAGES = [
         a: '直接在新建好的指纹浏览器窗口里打开 envguard.dev/zh/ 跑一遍自动检测，确认 IP、WebRTC、时区、硬件四项全部正常后再注册或登录目标平台。'
       }
     ]
+  },
+  {
+    slug: 'claude-account-disabled',
+    navLabel: 'Claude 报错 Account Disabled',
+    title: 'Claude 提示 Your account has been disabled 怎么办？封号原因与环境自检 | AI Env Guard',
+    description: '遇到 Claude 报错 Your account has been disabled（账号已停用）？3 秒排查共享机房 ASN、WebRTC 公网泄露、跨区登录与多号关联，避免换号重蹈覆辙。',
+    h1: 'Claude 提示 Your account has been disabled？先查这 4 项环境信号再换号',
+    guideTitle: '收到 "Your account has been disabled" 后，为什么直接重注册还是秒封？',
+    tldr: 'Anthropic 弹出 "Your account has been disabled" 多数由高危机房/共享节点 ASN、浏览器与终端 IP 跨国跳变、或残留 Cookie/指纹关联触发。在申诉或注册新号前，务必先确认上方四项检测拿到 100 分，否则新号大概率继续被连坐。',
+    paragraphs: [
+      '无论是刚注册还没发几句话，还是刚付费开通 Claude Pro / Claude Code，一旦看到 <code>Your account has been disabled</code>，基本意味着 Anthropic 自动化风控模型已经将当前会话打上了高危标记。很多人第一反应是换一个 Gmail 或换个接码手机号立刻重注册，结果 10 分钟后第二个号又收到同一封停用通知——因为触发风控的底层出口 IP 段和浏览器环境根本没变。',
+      '排查 <code>Your account has been disabled</code> 需要把浏览器和终端拆开看：先在当前登录过 Claude 的浏览器里看上方 4 项扫描结果——如果「IP 与网络」标红（<code>Hosting / Proxy / VPN</code>），说明你用的共享机场或云服务器段已经进入风控高危区；如果「WebRTC」标红或「时区」标黄，说明真实本地宽带 IP 或东八区时钟在注册/付费瞬间穿帮了。如果你还在终端里用 Claude Code，浏览器走了美国而终端直连本地也会立刻触发跨区封禁。',
+      '准备重新启用干净环境时，切忌直接在原浏览器里清缓存硬冲：先换一条独享 <a href="/go/proxy?from=zh-claude-account-disabled" target="_blank" rel="noopener sponsored">静态住宅 ISP 代理</a>（优惠码 <code>GXQVUA_081067</code>）固定在支持地区，再在 <a href="/go/adspower?from=zh-claude-account-disabled" target="_blank" rel="noopener sponsored">AdsPower 独立容器</a>（推荐码 <code>YtPJkN</code>）中开启按 IP 自动同步时区与 WebRTC 锁定。如果你同时跑 Claude Code，记得在终端再运行一遍 <a href="/go/github?from=zh-claude-account-disabled" target="_blank" rel="noopener"><code>claude-env-check</code></a> 确认终端出口一致。'
+    ],
+    checklist: [
+      '先不要立刻用原环境注册新号，打开本页确认是 IP 机房标红、WebRTC 泄露还是时区不一致。',
+      '如果已扣款 Claude Pro，可先通过 Anthropic 官方支持页面提交申诉，同时避免同一张卡短时间内重复绑定新号。',
+      '新环境必须做到「新独享静态住宅 IP + 新独立浏览器容器 + 新干净邮箱」，并在本页先跑到 100 分。',
+      '登录 Claude Code 终端前，务必用 <code>claude-env-check</code> 确认 Shell 出口与浏览器地区一致。'
+    ],
+    faqs: [
+      {
+        q: 'Claude 提示 Your account has been disabled 还能申诉解封吗？',
+        a: '部分误杀账号（尤其是付费订阅用户）通过 Anthropic 支持表单提交合理使用说明后有几率恢复，但周期不定。如果继续在脏 IP 或未隔离浏览器里操作，即使解封也可能再次被停用。'
+      },
+      {
+        q: '为什么我只是正常写代码、没发任何违规内容，也提示 Your account has been disabled？',
+        a: 'Anthropic 的封号很大一部分来自账号与网络风控而非对话内容审核：例如共享机场节点被他人滥用连坐、同时从两个国家发起网页和终端请求、或绑卡时触发 Stripe 地区冲突。'
+      },
+      {
+        q: '换了新邮箱但沿用同一个 Chrome 无痕窗口安全吗？',
+        a: '不够稳妥。无痕窗口无法修复机房 ASN，也无法改变系统时区和 WebRTC 泄露行为。先用本页测出 100 分并隔离浏览器容器，再注册新号最省成本。'
+      }
+    ]
+  },
+  {
+    slug: 'openai-unsupported-region',
+    navLabel: 'OpenAI/Codex 403 地区限制',
+    title: 'OpenAI / Codex CLI 报错 unsupported_country_region_territory (403) 排查 | AI Env Guard',
+    description: '调用 OpenAI API、Codex CLI 或登录 ChatGPT 时遇到 403 unsupported_country_region_territory？3 秒排查浏览器代理、终端环境变量、IPv6 旁路与机房 IP 风险。',
+    h1: 'OpenAI / Codex CLI 报错 unsupported_country_region_territory (403) 排查指南',
+    guideTitle: '为什么浏览器能上 ChatGPT，终端跑 Codex CLI / OpenAI SDK 却报 403 地区不支持？',
+    tldr: '错误码 403 unsupported_country_region_territory 说明你的请求出口被 OpenAI 识别为不支持地区。最常见原因是终端未走代理（只开了浏览器插件）、IPv6 旁路直连，或出口节点被地理库归类到受限区域。',
+    paragraphs: [
+      '开发者在使用 <code>codex</code>（OpenAI Codex CLI）、Python/Node.js 的 <code>openai</code> SDK 或第三方 AI IDE 调用接口时，经常在终端里直接撞上 <code>Error code: 403 - Country, region, or territory not supported (unsupported_country_region_territory)</code>。明明浏览器里 ChatGPT 对话丝滑顺畅，命令行一发请求就立刻被拦，核心原因在于**浏览器代理规则与终端进程完全隔离**。',
+      '即便你已经在系统设置里开了代理，仍然有三类隐蔽漏流会触发 403：第一，很多 CLI 与运行时默认只认显式导出的 <code>HTTPS_PROXY</code> / <code>HTTP_PROXY</code> / <code>ALL_PROXY</code> 环境变量，不读 macOS/Windows 系统代理；第二，本地宽带分配了公网 IPv6，而代理只接管了 IPv4，导致请求通过 IPv6 直连；第三，某些廉价中转/落地节点虽然标称美区或新加坡，但实际 IP 地理库归属或 ASN 位于不支持地区或高危机房段。',
+      '排查顺序建议走「两步闭环」：先看本页顶部的浏览器实时扫描，确认你准备使用的代理出口归属支持国家（如美国、日本、新加坡）且不是高危机房 ASN（需要长期稳定建议用独享 <a href="/go/proxy?from=zh-openai-unsupported-region" target="_blank" rel="noopener sponsored">静态住宅 ISP 代理</a>，优惠码 <code>GXQVUA_081067</code>）；接着在报错的同一个终端里运行开源零依赖脚本 <a href="/go/github?from=zh-openai-unsupported-region" target="_blank" rel="noopener"><code>claude-env-check</code></a>，直接核实终端 Shell 的实际公网出口、代理环境变量和时区是否完全一致。'
+    ],
+    checklist: [
+      '在报错的终端里执行 <code>env | grep -iE "proxy"</code>，确认已导出 <code>HTTPS_PROXY</code> / <code>ALL_PROXY</code> 或已开启全局 TUN。',
+      '运行 <code>curl -fsSL https://raw.githubusercontent.com/fusae/claude-env-check/main/check_env.py -o check_env.py && python3 check_env.py</code> 核对终端真实出口地区。',
+      '检查出口节点是否落在香港、俄罗斯或受限地区，切换至美国/日本/新加坡等 OpenAI 官方支持地区。',
+      '关闭多余的本地公网 IPv6 直连路由，避免终端优先走 IPv6 绕过代理触发 403。'
+    ],
+    faqs: [
+      {
+        q: '浏览器里测本页显示美国 100 分，为什么终端还是报 unsupported_country_region_territory？',
+        a: '因为本页运行在浏览器进程中，只能代表浏览器出口。终端需要单独导出 HTTPS_PROXY / ALL_PROXY 环境变量，或者开启代理客户端的 TUN 虚拟网卡模式。'
+      },
+      {
+        q: '香港节点为什么会触发 OpenAI 403 unsupported_country_region_territory？',
+        a: '香港不在 OpenAI 官方支持服务地区列表内，且很多机场默认自动测速会优先切到香港低延迟节点。务必手动锁定美国、日本、新加坡或欧洲支持国家节点。'
+      },
+      {
+        q: 'Codex CLI 和 OpenAI API 也需要干净住宅 IP 吗？',
+        a: '相比网页注册，纯 API 调用对地区支持性更敏感，但如果频繁使用共享机房代理或在账号登录/绑卡充值环节使用脏 IP，依然容易触发风控或拒付，建议统一走干净独享出口。'
+      }
+    ]
+  },
+  {
+    slug: 'stripe-card-declined',
+    navLabel: 'Stripe 报错 Card Declined',
+    title: 'Stripe 提示 Your card has been declined 虚拟卡拒付排查与修复 | AI Env Guard',
+    description: '订阅 Claude Pro、ChatGPT Plus、Cursor 时 Stripe 提示 Your card has been declined？3 秒检测机房 IP、WebRTC 泄露、时区冲突与美国 0% 免税州邮编一致性。',
+    h1: 'Stripe 报错 Your card has been declined？3 秒查清是卡的问题还是环境风控',
+    guideTitle: '余额明明够，为什么 Stripe 依然秒拒 "Your card has been declined"？',
+    tldr: 'Stripe 拒付并不等于余额不足。很多 "Your card has been declined" 实际由 Stripe Radar 实时反欺诈拦截导致：高危机房/共享节点 IP、WebRTC 暴露本地 IP、浏览器时区与账单州冲突，或者连续狂点重试触发冷却。',
+    paragraphs: [
+      '在订阅 Claude Pro、ChatGPT Plus、Cursor Pro、Kiro 或绑定 OpenAI / Anthropic API 信用卡时，最让人头疼的就是卡里余额充足，结账瞬间却弹出 <code>Your card has been declined</code> 或 <code>Your card does not support this type of purchase</code>。如果发卡行 App 里根本没有扣款失败记录，十有八九是请求还没送到银行，就已经被 **Stripe Radar** 在前端风控层直接拦截了。',
+      'Stripe Radar 会在你点击 Subscribe 的一瞬间采集一整套环境特征：结账出口 IP 是否属于 AWS/Vultr/共享 VPN 等高风险机房 ASN、浏览器 WebRTC 是否同时暴露了另一个国家的真实公网 IP、浏览器系统时区（如 <code>Asia/Shanghai</code>）是否和账单地址所在的美国州明显矛盾，以及这张卡指纹在短时间内是否连续重试过多次。只要命中其中两项，哪怕换三张不同的虚拟卡也照样拒付。',
+      '正确做法是**先停手别连续重试**，看上方 4 项体检结果逐项清零：如果「IP 与网络」标红，换用独享 <a href="/go/proxy?from=zh-stripe-card-declined" target="_blank" rel="noopener sponsored">静态住宅 ISP 代理</a>（优惠码 <code>GXQVUA_081067</code>）并锁定美国支持地区；如果「WebRTC」或「时区」异常，用 <a href="/go/adspower?from=zh-stripe-card-declined" target="_blank" rel="noopener sponsored">AdsPower 独立容器</a>（推荐码 <code>YtPJkN</code>）隔离环境并同步时区；最后在下方挑一个与出口时区匹配的美国 0% 免税州邮编（如 OR 97204 或 DE 19801）填写账单地址，冷静等待几小时后再一次性完成支付。'
+    ],
+    checklist: [
+      '先查发卡行是否有扣款拒绝短信：如果连银行记录都没有，优先按 Stripe Radar 环境风控排查。',
+      '确保本页上方 4 项检测拿到 100 分，彻底消除机房 ASN、WebRTC 公网泄露与东八区时区冲突。',
+      '账单地址尽量选与当前美国出口时区一致的 0% 免税州（美西选 OR 97204，美东选 DE 19801 / NH 03101，美中选 MT 59101）。',
+      '被拒付后切忌 5 分钟内连续点 3–5 次重试，避免卡片与账号被 Stripe 临时拉入风控冷却期。'
+    ],
+    faqs: [
+      {
+        q: 'Stripe 提示 Your card has been declined，和卡片本身余额不足怎么区分？',
+        a: '如果发卡平台后台有明确的余额不足或 3DS 验证失败提示，属于发卡侧拒付；如果卡内余额比账单金额多出至少 2–5 美元（预留预授权和可能的税费）且银行端完全无记录，多半是 Stripe Radar 环境风控拦截。'
+      },
+      {
+        q: '为什么账单邮编填加州或纽约有时多扣税，还更容易拒付？',
+        a: '加州、纽约等州会按州税率叠加消费税，若虚拟卡刚好只充了 20 美元可能因加税后余额不足被拒；同时若你的出口 IP 和时区与所填州跨度过大，也会拉高风险分。优先选用匹配时区的 0% 免税州更稳妥。'
+      },
+      {
+        q: '被拒付一次后，换干净住宅 IP 立刻再付能过吗？',
+        a: '如果只失败了 1 次，通常把环境修到 100 分并在独立干净容器里重试就有机会通过；如果之前已经连续失败 3 次以上，建议至少间隔 12–24 小时再发起扣款。'
+      }
+    ]
+  },
+  {
+    slug: 'us-tax-free-zip',
+    navLabel: '美国 0% 免税州邮编速查',
+    title: '美国 0% 免税州邮编与账单地址速查（OR/DE/MT/NH）— AI 订阅省税防拒付 | AI Env Guard',
+    description: '一键复制美国 4 大 0% 消费税免税州邮编与标准时区（俄勒冈 OR 97204、特拉华 DE 19801、蒙大拿 MT 59101、新罕布什尔 NH 03101），同步检测 Claude / ChatGPT / Cursor Stripe 绑卡环境。',
+    h1: '美国 0% 免税州邮编与对应时区速查（OR · DE · MT · NH）',
+    guideTitle: '订阅 Claude Pro / ChatGPT Plus / Cursor 填哪个美国免税州邮编最稳？',
+    tldr: '美国本土最常用的 4 个 0% 州消费税免税州是俄勒冈（OR 97204）、特拉华（DE 19801）、蒙大拿（MT 59101）与新罕布什尔（NH 03101）。只填免税州还不够——把出口 IP 区域、浏览器时区与免税州对齐，才能既省 7%–10% 州税又降低 Stripe 拒付率。',
+    paragraphs: [
+      '在订阅 Claude Pro、ChatGPT Plus、Cursor Pro、Kiro、美区 App Store 或开通 AWS / OpenAI API 账单时，如果账单邮编随便填了加州（CA）、纽约（NY）或华盛顿州（WA），Stripe 会自动按当地税率加收 7%–10% 的销售税（例如 20 美元的月费实际扣款 21.8 美元），卡里刚好充 20 美元还会直接因余额不足扣款失败。选用 **0% 消费税免税州** 可以直接省掉这部分额外税费。',
+      '很多人忽略了第二层风控细节：**账单州与当前网络时区的对应关系**。下方的免税州卡片已经按时区为你整理好，并且上方实时扫描完成后，网站会自动高亮与你当前美国出口 IP 时区匹配的免税州：美西节点（<code>America/Los_Angeles</code>）优先配 **俄勒冈州 Portland, OR 97204**；美东节点（<code>America/New_York</code>）优先配 **特拉华州 Wilmington, DE 19801** 或 **新罕布什尔州 Manchester, NH 03101**；美中/山地节点（<code>America/Denver</code>）优先配 **蒙大拿州 Billings, MT 59101**。',
+      '在点击 Stripe 付款前，记得顺手核对一下本页顶部的 4 项实时环境体检：如果出口 IP 被识别为高危机房或共享 VPN，先换成对应地区的独享 <a href="/go/proxy?from=zh-us-tax-free-zip" target="_blank" rel="noopener sponsored">静态住宅 ISP 代理</a>（优惠码 <code>GXQVUA_081067</code>），并在 <a href="/go/adspower?from=zh-us-tax-free-zip" target="_blank" rel="noopener sponsored">AdsPower 独立浏览器容器</a>（推荐码 <code>YtPJkN</code>）中开启「按 IP 自动同步时区」，拿到 100 分再填免税州账单地址，一次通过率最高。'
+    ],
+    checklist: [
+      '先看本页顶部实时检测，确认当前出口 IP 已是美国且无「机房/代理」标红与 WebRTC 泄露。',
+      '根据出口 IP 所在美西 / 美东 / 山地时区，直接在下方免税州卡片一键复制匹配的邮编（系统会自动标出「匹配当前出口时区」）。',
+      '确保浏览器时区与所选免税州标准时区一致（例如选 OR 97204 时保持 America/Los_Angeles）。',
+      '虚拟卡建议仍多预留 1–2 美元余额，避免部分发卡行对 Stripe 1 美元预授权校验扣款失败。'
+    ],
+    faqs: [
+      {
+        q: '美国不是有 5 个免税州吗，为什么这里重点列了 OR / DE / MT / NH 四个？',
+        a: '第五个免税州阿拉斯加（AK）部分地方市县仍可能收取地方销售税，且商业/数字服务 IP 覆盖较少；而俄勒冈（OR）、特拉华（DE）、蒙大拿（MT）、新罕布什尔（NH）在 AI 订阅与 Stripe 账单中 0% 消费税最稳定，也最容易与美西/美东/山地出口 IP 对齐。'
+      },
+      {
+        q: '我的美国出口 IP 在洛杉矶或圣何塞（加州），也能填俄勒冈 OR 97204 吗？',
+        a: '可以。加州与俄勒冈州同属太平洋时区（America/Los_Angeles），跨州距离近且时区完全一致，实际订阅中配合干净住宅 IP 的通过率很高；最怕的是出口在欧洲/亚洲或时区停留在 Asia/Shanghai 却填美国账单地址。'
+      },
+      {
+        q: '填写免税州地址会被判定虚假账单封号吗？',
+        a: '免税州邮编仅用于核对账单税务参考，请结合你所使用的合法支付卡片与平台服务条款合理填写，并确保网络环境干净稳定，不要使用同一张卡批量异常试刷。'
+      }
+    ]
+  },
+  {
+    slug: 'chatgpt-captcha-loop',
+    navLabel: 'ChatGPT 无限验证与降智',
+    title: 'ChatGPT 一直弹人机验证 / 回答变笨降智怎么办？3 秒检测 IP 风险 | AI Env Guard',
+    description: 'ChatGPT 每次发消息都弹 Cloudflare / Arkose 人机验证，或者 Plus 账号突然变笨被降智？3 秒免费检测出口 IP 机房 ASN、WebRTC 泄露与浏览器指纹信号。',
+    h1: 'ChatGPT 一直弹人机验证 / 回答明显降智？先测当前 IP 是否被拉黑',
+    guideTitle: '为什么 ChatGPT 疯狂弹拼图验证，甚至把付费 Plus 悄悄降级？',
+    tldr: 'ChatGPT 高频弹窗验证（Cloudflare / Arkose）和隐性降智，核心诱因是当前出口 IP 的风控分过高——尤其是数百人共用的机场/数据中心出口叠加 WebRTC 或自动化指纹异常。换用独享静态住宅 IP 并锁定浏览器环境后，验证频率通常会立刻消失。',
+    paragraphs: [
+      '很多 ChatGPT 用户会遇到两种特别影响效率的怪现象：第一种是每隔几句话就弹出 Cloudflare 盾牌或 Arkose 旋转动物拼图，甚至验证完一轮马上又弹第二轮；第二种更隐蔽——界面看起来还是付费模型，但回复突然变得极简、代码错误率飙升、联网与文件分析频繁报错，俗称「ChatGPT 降智」。',
+      '这两种现象背后往往是同一套机制：**出口 IP 信誉降级 + 浏览器风控分超标**。OpenAI 对高并发共享出口（常见于廉价机场、云主机自建代理、公共 VPN）会动态收紧风控策略：轻则强插人机挑战校验你是不是脚本，重则将高风险会话自动路由到低算力降级通道。与此同时，如果你的浏览器存在 WebRTC 泄露本地真实 IP、<code>navigator.webdriver</code> 自动化标记或异常插件注入，也会不断触发验证死循环。',
+      '打开本页顶部即可 3 秒定位罪魁祸首：先看「IP 与网络」是否命中机房/代理标记，再看「WebRTC」和「硬件与自动化」是否干净。要彻底摆脱反复验证和降智，建议把 ChatGPT 主力账号迁移到独享 <a href="/go/proxy?from=zh-chatgpt-captcha-loop" target="_blank" rel="noopener sponsored">静态住宅 ISP 代理</a>（优惠码 <code>GXQVUA_081067</code>），再配合 <a href="/go/adspower?from=zh-chatgpt-captcha-loop" target="_blank" rel="noopener sponsored">AdsPower 独立容器</a>（推荐码 <code>YtPJkN</code>）固定地区、时区与 WebRTC，切完后在本页复测到 100 分即可恢复顺畅对话。'
+    ],
+    checklist: [
+      '先看上方「IP 与网络」卡片：一旦标红机房或代理，说明该共享节点已被大量请求污染，换独享静态住宅 IP 最直接。',
+      '检查「WebRTC」和「硬件与自动化」：关闭可疑自动化插件、脚本管理器，避免触发 Arkose 反复挑战。',
+      '切完干净节点后，彻底清掉 chatgpt.com 的旧风控 Cookie（或直接用全新独立浏览器容器重新登录）。',
+      '不要在 1 天内频繁跨国家切换 ChatGPT 节点，保持长期固定同一地区出口。'
+    ],
+    faqs: [
+      {
+        q: '为什么明明买了 ChatGPT Plus，还是会一直弹人机验证甚至降智？',
+        a: '付费订阅并不能豁免 IP 风控。只要出口 IP 属于高复用数据中心或被同节点其他人跑脚本连坐，OpenAI 仍会对该 IP 下的所有会话触发高频验证或限流降级。'
+      },
+      {
+        q: '清理浏览器 Cookie 或重启电脑能解决 ChatGPT 无限验证吗？',
+        a: '清 Cookie 只能暂时清掉本地风控标记；如果出口 IP 本身依然在威胁情报库里标红，聊不了几句验证就会卷土重来。根本解法是换用干净的非机房独享 IP。'
+      },
+      {
+        q: '如果手机 App 正常但电脑网页版一直弹验证，是什么原因？',
+        a: '常见原因有两个：一是电脑端浏览器走了不同的共享节点或存在 WebRTC 泄露；二是电脑浏览器装了脚本类扩展触发了前端反自动化检测。在电脑浏览器打开本页即可一眼分清。'
+      }
+    ]
   }
 ];

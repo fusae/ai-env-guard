@@ -170,6 +170,8 @@ function renderZhStaticBase(template) {
   html = html.replace('<span class="idle" data-i18n="rescan">Run again</span>', '<span class="idle" data-i18n="rescan">重新检测</span>');
   html = html.replace('<span class="busy-text" aria-hidden="true" data-i18n="scanning">Checking…</span>', '<span class="busy-text" aria-hidden="true" data-i18n="scanning">检测中…</span>');
   html = html.replace('<span class="idle" data-i18n="copyReport">Copy report (no IP)</span>', '<span class="idle" data-i18n="copyReport">复制报告（不含 IP）</span>');
+  html = html.replace('<span class="idle" data-i18n="saveCard">Scorecard image (PNG)</span>', '<span class="idle" data-i18n="saveCard">生成成绩单图</span>');
+  html = html.replace('<span class="done-text" aria-hidden="true" data-i18n="cardSaved">Ready ✓</span>', '<span class="done-text" aria-hidden="true" data-i18n="cardSaved">已生成 ✓</span>');
   html = html.replace(/<span class="done-text" aria-hidden="true" data-i18n="copied">Copied ✓<\/span>/g, '<span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span>');
   html = html.replace(
     '<section id="cards" class="cards" aria-label="Diagnostics"><article class="card pending" data-check="ip" style="view-transition-name:card-ip"><div class="card-head"><h3>IP &amp; network</h3><span class="badge"></span></div><p class="result">Checking…</p></article><article class="card pending" data-check="rtc" style="view-transition-name:card-rtc"><div class="card-head"><h3>WebRTC</h3><span class="badge"></span></div><p class="result">Checking…</p></article><article class="card pending" data-check="timezone" style="view-transition-name:card-timezone"><div class="card-head"><h3>Timezone</h3><span class="badge"></span></div><p class="result">Checking…</p></article><article class="card pending" data-check="hardware" style="view-transition-name:card-hardware"><div class="card-head"><h3>Hardware &amp; automation</h3><span class="badge"></span></div><p class="result">Checking…</p></article></section>',
@@ -184,9 +186,9 @@ function renderZhStaticBase(template) {
 <table class="geo-table">
 <thead><tr><th data-i18n="geoColRisk">风险项</th><th data-i18n="geoColSignal">检测信号</th><th data-i18n="geoColWhy">为什么会被风控</th><th data-i18n="geoColFix">修复方案</th></tr></thead>
 <tbody>
-<tr><td data-i18n="geoRiskAsn">机房 / 代理 ASN</td><td><span data-i18n="geoSignalAsn">机房 / VPN / 代理 ASN</span> (<code>is_datacenter</code>, <code>is_vpn</code>, <code>company.type = hosting</code>)</td><td data-i18n="geoWhyAsn">共享云主机和机场节点多人复用，在 Claude 与 Stripe Radar 上容易触发连坐风控。</td><td><span data-i18n="geoFixAsnPrefix">换用独享 </span><a href="/go/proxy?from=zh-matrix" target="_blank" rel="noopener sponsored" data-i18n="geoFixAsnLink">静态住宅 ISP 代理</a><span data-i18n="geoFixAsnCode">（优惠码 </span><code>GXQVUA_081067</code><span data-i18n="geoFixAsnEnd">）。</span></td></tr>
-<tr><td data-i18n="geoRiskRtc">WebRTC 公网泄露</td><td data-i18n="geoSignalRtc">STUN ICE 返回与出口不一致的额外公网 IPv4/IPv6</td><td data-i18n="geoWhyRtc">挂代理时同时暴露本地真实公网 IP，注册和结账环节容易被识别为代理绕过。</td><td><span data-i18n="geoFixRtcPrefix">使用 </span><a href="/go/adspower?from=zh-matrix" target="_blank" rel="noopener sponsored" data-i18n="geoFixRtcLink">指纹浏览器独立容器</a><span data-i18n="geoFixRtcCode">（推荐码 </span><code>YtPJkN</code><span data-i18n="geoFixRtcEnd">）隔离环境并锁定 WebRTC。</span></td></tr>
-<tr><td data-i18n="geoRiskTz">IP 与系统时区不一致</td><td><code>Intl.DateTimeFormat</code><span data-i18n="geoSignalTzSuffix"> 浏览器时区与出口 IP 所在时区不符</span></td><td data-i18n="geoWhyTz">美国出口 IP 却上报亚洲或欧洲系统时区，是 Stripe Radar 与注册风控的典型异常信号。</td><td data-i18n="geoFixTz">在指纹浏览器中开启「按 IP 自动同步时区」，或将系统时区改为与出口 IP 一致。</td></tr>
+<tr data-risk="ip"><td data-i18n="geoRiskAsn">机房 / 代理 ASN</td><td><span data-i18n="geoSignalAsn">机房 / VPN / 代理 ASN</span> (<code>is_datacenter</code>, <code>is_vpn</code>, <code>company.type = hosting</code>)</td><td data-i18n="geoWhyAsn">共享云主机和机场节点多人复用，在 Claude 与 Stripe Radar 上容易触发连坐风控。</td><td><span data-i18n="geoFixAsnPrefix">换用独享 </span><a href="/go/proxy?from=zh-matrix" target="_blank" rel="noopener sponsored" data-i18n="geoFixAsnLink">静态住宅 ISP 代理</a><span data-i18n="geoFixAsnCode">（优惠码 </span><code>GXQVUA_081067</code><span data-i18n="geoFixAsnEnd">）。</span></td></tr>
+<tr data-risk="rtc"><td data-i18n="geoRiskRtc">WebRTC 公网泄露</td><td data-i18n="geoSignalRtc">STUN ICE 返回与出口不一致的额外公网 IPv4/IPv6</td><td data-i18n="geoWhyRtc">挂代理时同时暴露本地真实公网 IP，注册和结账环节容易被识别为代理绕过。</td><td><span data-i18n="geoFixRtcPrefix">使用 </span><a href="/go/adspower?from=zh-matrix" target="_blank" rel="noopener sponsored" data-i18n="geoFixRtcLink">指纹浏览器独立容器</a><span data-i18n="geoFixRtcCode">（推荐码 </span><code>YtPJkN</code><span data-i18n="geoFixRtcEnd">）隔离环境并锁定 WebRTC。</span></td></tr>
+<tr data-risk="timezone"><td data-i18n="geoRiskTz">IP 与系统时区不一致</td><td><code>Intl.DateTimeFormat</code><span data-i18n="geoSignalTzSuffix"> 浏览器时区与出口 IP 所在时区不符</span></td><td data-i18n="geoWhyTz">美国出口 IP 却上报亚洲或欧洲系统时区，是 Stripe Radar 与注册风控的典型异常信号。</td><td data-i18n="geoFixTz">在指纹浏览器中开启「按 IP 自动同步时区」，或将系统时区改为与出口 IP 一致。</td></tr>
 <tr><td data-i18n="geoRiskCli">终端 CLI 代理漏连</td><td data-i18n="geoSignalCli">终端不走浏览器代理插件，直接从本地宽带出口直连</td><td data-i18n="geoWhyCli">Claude Code、Codex CLI 与 API SDK 会绕过浏览器代理，直接暴露不支持地区。</td><td><span data-i18n="geoFixCliPrefix">配置 </span><code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code><span data-i18n="geoFixCliMid"> 或开启 TUN 模式，并用 </span><a href="/go/github?from=zh-matrix" target="_blank" rel="noopener"><code>claude-env-check</code></a><span data-i18n="geoFixCliEnd"> 自检。</span></td></tr>
 </tbody>
 </table>
@@ -194,10 +196,10 @@ function renderZhStaticBase(template) {
 <h3 id="tax-free-states" data-i18n="taxTitle">美国 0% 免税州账单参考（OR · DE · MT · NH）</h3>
 <p class="geo-lead" data-i18n="taxLead">订阅 Claude Pro、Cursor、ChatGPT Plus、Kiro 等 Stripe 付款服务时，尽量让出口 IP 地区、浏览器时区与免税州邮编一致，既省消费税也减少地区冲突拒付。</p>
 <div class="tax-grid">
-<div class="tax-card"><strong data-i18n="taxOr">俄勒冈州 (OR) — 0% 税</strong><p class="mono">Portland, OR 97204<br>America/Los_Angeles</p><button class="button tax-copy" type="button" data-copy="Portland, OR 97204" data-track="copy_zip_OR"><span class="label"><span class="idle" data-i18n="copyOr">复制 OR 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
-<div class="tax-card"><strong data-i18n="taxDe">特拉华州 (DE) — 0% 税</strong><p class="mono">Wilmington, DE 19801<br>America/New_York</p><button class="button tax-copy" type="button" data-copy="Wilmington, DE 19801" data-track="copy_zip_DE"><span class="label"><span class="idle" data-i18n="copyDe">复制 DE 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
-<div class="tax-card"><strong data-i18n="taxMt">蒙大拿州 (MT) — 0% 税</strong><p class="mono">Billings, MT 59101<br>America/Denver</p><button class="button tax-copy" type="button" data-copy="Billings, MT 59101" data-track="copy_zip_MT"><span class="label"><span class="idle" data-i18n="copyMt">复制 MT 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
-<div class="tax-card"><strong data-i18n="taxNh">新罕布什尔州 (NH) — 0% 税</strong><p class="mono">Manchester, NH 03101<br>America/New_York</p><button class="button tax-copy" type="button" data-copy="Manchester, NH 03101" data-track="copy_zip_NH"><span class="label"><span class="idle" data-i18n="copyNh">复制 NH 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
+<div class="tax-card" data-state="OR"><strong data-i18n="taxOr">俄勒冈州 (OR) — 0% 税</strong><p class="mono">Portland, OR 97204<br>America/Los_Angeles</p><button class="button tax-copy" type="button" data-copy="Portland, OR 97204" data-track="copy_zip_OR"><span class="label"><span class="idle" data-i18n="copyOr">复制 OR 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
+<div class="tax-card" data-state="DE"><strong data-i18n="taxDe">特拉华州 (DE) — 0% 税</strong><p class="mono">Wilmington, DE 19801<br>America/New_York</p><button class="button tax-copy" type="button" data-copy="Wilmington, DE 19801" data-track="copy_zip_DE"><span class="label"><span class="idle" data-i18n="copyDe">复制 DE 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
+<div class="tax-card" data-state="MT"><strong data-i18n="taxMt">蒙大拿州 (MT) — 0% 税</strong><p class="mono">Billings, MT 59101<br>America/Denver</p><button class="button tax-copy" type="button" data-copy="Billings, MT 59101" data-track="copy_zip_MT"><span class="label"><span class="idle" data-i18n="copyMt">复制 MT 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
+<div class="tax-card" data-state="NH"><strong data-i18n="taxNh">新罕布什尔州 (NH) — 0% 税</strong><p class="mono">Manchester, NH 03101<br>America/New_York</p><button class="button tax-copy" type="button" data-copy="Manchester, NH 03101" data-track="copy_zip_NH"><span class="label"><span class="idle" data-i18n="copyNh">复制 NH 邮编</span><span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span></span></button></div>
 </div>
 <!-- ZH_GUIDE_NAV_SLOT -->
 </section>`;
@@ -213,6 +215,12 @@ function renderZhStaticBase(template) {
   );
   html = html.replace('<h2 data-i18n="manualCopy">Press ⌘C / Ctrl+C to copy</h2>', '<h2 data-i18n="manualCopy">按 ⌘C / Ctrl+C 复制</h2>');
   html = html.replace('<button id="close-dialog" class="button" type="button" data-i18n="close">Close</button>', '<button id="close-dialog" class="button" type="button" data-i18n="close">关闭</button>');
+  html = html.replace('<h2 data-i18n="cardDialogTitle">Privacy-safe scorecard image</h2>', '<h2 data-i18n="cardDialogTitle">脱敏体检成绩单（PNG）</h2>');
+  html = html.replace('<p class="muted" data-i18n="cardDialogHint">IP, ASN, timezone, and hardware IDs are stripped — safe to share in group chats or forums.</p>', '<p class="muted" data-i18n="cardDialogHint">已自动剔除真实 IP、ASN、地区、时区与显卡标识，可直接发微信群、TG 群或论坛求助/晒分。</p>');
+  html = html.replace('<a id="download-card-btn" class="button primary" download="ai-env-guard-scorecard.png" data-i18n="downloadPng">Download PNG</a>', '<a id="download-card-btn" class="button primary" download="ai-env-guard-scorecard.png" data-i18n="downloadPng">下载 PNG 图片</a>');
+  html = html.replace('<span class="idle" data-i18n="copyImage">Copy image</span>', '<span class="idle" data-i18n="copyImage">复制图片</span>');
+  html = html.replace('<span class="done-text" aria-hidden="true" data-i18n="imageCopied">Image copied ✓</span>', '<span class="done-text" aria-hidden="true" data-i18n="imageCopied">图片已复制 ✓</span>');
+  html = html.replace('<button id="close-card-dialog" class="button subtle" type="button" data-i18n="close">Close</button>', '<button id="close-card-dialog" class="button subtle" type="button" data-i18n="close">关闭</button>');
   return html;
 }
 
@@ -270,7 +278,7 @@ function renderZhLandingPage(zhBase, page) {
     : '';
 
   const fixKitHtml = `<div class="fix-kit" aria-label="推荐修复方案">
-<div class="fix-kit-card">
+<div class="fix-kit-card" data-fix="proxy">
 <strong>1. 解决机房 / 代理 IP 标红</strong>
 <p>选用独享静态住宅 ISP 代理（非共享机场），按账号长期固定地区出口。</p>
 <div class="fix-kit-actions">
@@ -278,7 +286,7 @@ function renderZhLandingPage(zhBase, page) {
 <button class="button" type="button" data-copy="GXQVUA_081067" data-track="copy_proxy_GXQVUA_081067"><span class="label"><span class="idle">复制优惠码：GXQVUA_081067</span><span class="done-text" aria-hidden="true">已复制 ✓</span></span></button>
 </div>
 </div>
-<div class="fix-kit-card">
+<div class="fix-kit-card" data-fix="adspower">
 <strong>2. 解决 WebRTC / 时区 / 多号关联</strong>
 <p>用指纹浏览器实现「一号一 IP 一容器」，自动同步时区并锁定 WebRTC。</p>
 <div class="fix-kit-actions">

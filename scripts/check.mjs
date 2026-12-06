@@ -15,7 +15,10 @@ assert(html.includes('id="geo-knowledge-matrix"'), 'Missing static GEO knowledge
 assert(html.includes('hreflang="zh-CN"'), 'Missing zh-CN hreflang on root index');
 assert(html.includes('hreflang="en"'), 'Missing en hreflang on root index');
 
-for (const file of ['public/robots.txt', 'public/llms.txt', 'public/llms-full.txt', 'public/sitemap.xml']) await access(file);
+for (const file of ['public/robots.txt', 'public/llms.txt', 'public/llms-full.txt', 'public/sitemap.xml', 'public/assets/scorecard.js']) await access(file);
+assert(html.includes('id="card-btn"'), 'Missing PNG scorecard button');
+assert(html.includes('id="card-dialog"'), 'Missing PNG scorecard dialog');
+assert(html.includes('id="action-plan"'), 'Missing dynamic action plan section');
 
 const sitemap = await readFile('public/sitemap.xml', 'utf8');
 assert(sitemap.includes('https://envguard.dev/zh/'), 'Missing /zh/ in sitemap.xml');

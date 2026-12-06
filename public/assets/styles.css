@@ -139,6 +139,40 @@ h1 { font-size: clamp(28px, 4.7vw, 46px); line-height: 1.15; letter-spacing: -.0
 .danger .cta .offer { background: var(--danger-bg); border-color: var(--danger-line); }
 .warn .cta .offer { background: var(--warn-bg); border-color: var(--warn-line); }
 
+/* ---------- Dynamic action plan & live highlights ---------- */
+.action-plan { margin-top: 18px; padding: 22px 24px; border-color: var(--line-strong); }
+.action-plan.is-clean { border-left: 3px solid var(--mint); }
+.action-plan.is-risk { border-left: 3px solid var(--red); }
+.action-plan.is-caution { border-left: 3px solid var(--amber); }
+.action-plan-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.action-plan-head h2 { font-size: 17px; line-height: 1.4; margin: 0; }
+.action-steps { display: grid; gap: 12px; }
+.action-step { border: 1px solid var(--line); border-radius: 11px; background: var(--field); padding: 15px 16px; display: grid; gap: 8px; }
+.action-step.danger { border-color: var(--danger-line); }
+.action-step.warn { border-color: var(--warn-line); }
+.action-step.ok { border-color: var(--mint); }
+.action-step-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.action-step strong { font-size: 14px; line-height: 1.5; color: var(--text); }
+.action-step p { font-size: 13px; line-height: 1.65; color: var(--body); margin: 0; }
+.action-step-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.action-step-btns .button { padding: 8px 13px; font-size: 13px; }
+.action-step.danger .badge { color: var(--red); }
+.action-step.warn .badge { color: var(--amber); }
+.action-step.ok .badge { color: var(--mint); }
+
+.geo-table tbody tr.is-hit td { background: var(--danger-bg); color: var(--text); }
+.geo-table tbody tr.is-hit td:first-child::before { content: "● "; color: var(--red); }
+.fix-kit-card.is-priority { border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint); }
+.tax-card.is-match { border-color: var(--mint); background: var(--raised); }
+.tax-match-tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: var(--mint); border: 1px solid var(--mint); border-radius: 5px; padding: 1px 6px; }
+
+/* ---------- Scorecard PNG preview dialog ---------- */
+.card-dialog { width: min(760px, 94vw); }
+.card-preview-wrap { margin: 14px 0 16px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #080e19; }
+.card-preview-wrap img { display: block; width: 100%; height: auto; }
+.card-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.card-dialog-actions .subtle { margin-left: auto; }
+
 /* ---------- Static GEO knowledge matrix & tax helper ---------- */
 .geo-section { margin-top: 24px; padding: 24px; }
 .geo-section h2 { font-size: 18px; line-height: 1.4; margin-bottom: 8px; }

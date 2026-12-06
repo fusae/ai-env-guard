@@ -1,5 +1,6 @@
-import { chooseLanguage, translate } from './i18n.js?v=4';
-import { assess, buildReport, detectHardware, detectWebRTC } from './diagnostics.js?v=4';
+import { chooseLanguage, translate } from './i18n.js?v=5';
+import { assess, buildReport, detectHardware, detectWebRTC } from './diagnostics.js?v=5';
+import { buildActionPlan, buildScorecardModel, renderScorecardCanvas } from './scorecard.js?v=5';
 
 const $ = id => document.getElementById(id);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,7 +18,7 @@ const TITLES = { ip: 'ipTitle', rtc: 'rtcTitle', timezone: 'timezoneTitle', hard
 const CODES = { proxy: 'GXQVUA_081067', adspower: 'YtPJkN' };
 
 // snapshot.ip / snapshot.rtc stay `undefined` until their check returns; that is what "pending" means.
-let snapshot = null, result = null, scanning = false, hiddenAt = 0, shownScore = null, countFrame = 0, dialogIsReport = false, rescanQueued = false;
+let snapshot = null, result = null, scanning = false, hiddenAt = 0, shownScore = null, countFrame = 0, dialogIsReport = false, rescanQueued = false, cardBlob = null, cardUrl = '';
 const openDetails = new Map(); // card id -> the user's own open/closed choice
 const signatures = new Map();
 
@@ -221,13 +222,133 @@ function renderSummary() {
   $('scan-btn').classList.toggle('busy', scanning);
   $('scan-btn').setAttribute('aria-busy', String(scanning));
   $('report-btn').disabled = !result;
+  if ($('card-btn')) $('card-btn').disabled = !result;
   // Once there is a score, the next likely step is sharing it, so that becomes the main button.
   const reportFirst = Boolean(result && result.score !== null);
   $('report-btn').classList.toggle('primary', reportFirst);
   $('scan-btn').classList.toggle('primary', !reportFirst);
   $('cards').classList.toggle('stale', scanning && Boolean(result));
 }
-function render() { renderSummary(); renderCards(); }
+
+function renderActionPlan() {
+  const container = $('action-plan');
+  if (!container) return;
+  const pending = pendingIds();
+  const done = snapshot && pending.size === 0 && !scanning && result;
+  if (!done) {
+    container.hidden = true;
+    return;
+  }
+  const plan = buildActionPlan(result, snapshot?.ip?.timezone);
+
+  // Live-highlight matching risk rows, fix-kit cards, and US 0% tax state cards.
+  const hitSet = new Set(plan.hitRisks);
+  for (const tr of document.querySelectorAll('#geo-knowledge-matrix tbody tr[data-risk]')) {
+    tr.classList.toggle('is-hit', hitSet.has(tr.dataset.risk));
+  }
+  const fixSet = new Set(plan.priorityFixes);
+  for (const card of document.querySelectorAll('.fix-kit-card[data-fix]')) {
+    card.classList.toggle('is-priority', fixSet.has(card.dataset.fix));
+  }
+  const taxSet = new Set(plan.matchedTaxStates);
+  for (const card of document.querySelectorAll('.tax-card[data-state]')) {
+    const matched = taxSet.has(card.dataset.state);
+    card.classList.toggle('is-match', matched);
+    let badge = card.querySelector('.tax-match-tag');
+    if (matched) {
+      if (!badge) {
+        badge = node('span', 'tax-match-tag', t('taxMatchBadge'));
+        card.prepend(badge);
+      } else {
+        badge.textContent = t('taxMatchBadge');
+      }
+    } else if (badge) {
+      badge.remove();
+    }
+  }
+
+  if (!plan.steps.length) {
+    container.hidden = true;
+    return;
+  }
+  container.hidden = false;
+  container.className = `panel action-plan ${plan.isClean ? 'is-clean' : result.score !== null && result.score < 60 ? 'is-risk' : 'is-caution'}`;
+
+  const head = node('div', 'action-plan-head');
+  head.append(node('h2', '', t(plan.isClean ? 'planHeadingClean' : 'planHeading')));
+
+  const list = node('div', 'action-steps');
+  for (const step of plan.steps) {
+    const item = node('div', `action-step ${step.priority}`);
+    const top = node('div', 'action-step-top');
+    const badgeKey = step.priority === 'danger' ? 'planBadgeUrgent' : step.priority === 'ok' ? 'planBadgeClean' : 'planBadgeCheck';
+    top.append(node('strong', '', t(step.titleKey)), node('span', 'badge', t(badgeKey)));
+    item.append(top, node('p', '', t(step.descKey)));
+
+    const btns = node('div', 'action-step-btns');
+    if (step.target && step.ctaKey) {
+      const link = node('a', 'button primary', t(step.ctaKey));
+      link.href = promoUrl(step.target, step.from);
+      link.target = '_blank';
+      link.rel = 'noopener sponsored';
+      const codeBtn = labelled(node('button', 'button'), 'copyCode', 'done-text', 'copied', { code: step.code });
+      codeBtn.type = 'button';
+      codeBtn.addEventListener('click', async () => {
+        if (await copy(step.code, codeBtn)) track(`copy_${step.target}_${step.code}`);
+      });
+      link.addEventListener('click', () => {
+        navigator.clipboard?.writeText(step.code).then(() => { flashDone(codeBtn); track(`copy_${step.target}_${step.code}`); }, () => {});
+      });
+      btns.append(link, codeBtn);
+    }
+    if (step.jumpTax) {
+      const jump = node('a', 'button', t('planJumpTax'));
+      jump.href = '#tax-free-states';
+      btns.append(jump);
+    }
+    if (step.cliCmd) {
+      const cliBtn = labelled(node('button', 'button primary'), 'planCopyCli', 'done-text', 'copied');
+      cliBtn.type = 'button';
+      cliBtn.addEventListener('click', async () => {
+        if (await copy(step.cliCmd, cliBtn)) track('copy_cli_cmd');
+      });
+      btns.append(cliBtn);
+    }
+    if (step.showScorecard && $('card-btn')) {
+      const pngBtn = node('button', 'button', t('planOpenCard'));
+      pngBtn.type = 'button';
+      pngBtn.addEventListener('click', () => openScorecard());
+      btns.append(pngBtn);
+    }
+    if (btns.childNodes.length) item.append(btns);
+    list.append(item);
+  }
+  container.replaceChildren(head, list);
+}
+
+async function openScorecard() {
+  if (!result || !$('card-dialog')) return;
+  const model = buildScorecardModel(result, lang);
+  const canvas = renderScorecardCanvas(model);
+  if (!canvas) return;
+  const dataUrl = canvas.toDataURL('image/png');
+  $('card-preview').src = dataUrl;
+  $('download-card-btn').href = dataUrl;
+  $('download-card-btn').download = `envguard-score-${model.scoreValue ?? 'na'}-${lang}.png`;
+  cardBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = ''; }
+  if (cardBlob) {
+    cardUrl = URL.createObjectURL(cardBlob);
+    $('download-card-btn').href = cardUrl;
+  }
+  const canCopyImg = Boolean(cardBlob && typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write);
+  if ($('copy-card-btn')) $('copy-card-btn').hidden = !canCopyImg;
+  if ($('card-btn')) flashDone($('card-btn'));
+  $('card-dialog').showModal();
+  track('open_scorecard', { scoreBucket: model.scoreValue === null ? 'incomplete' : String(model.scoreValue) });
+}
+
+function render() { renderSummary(); renderCards(); renderActionPlan(); }
 
 /* ---------- Scan ---------- */
 // A network change in the middle of a scan would mix two networks; run once more when this one ends.
@@ -308,6 +429,23 @@ $('lang-btn').addEventListener('click', () => {
 $('scan-btn').addEventListener('click', () => runScan());
 $('report-btn').addEventListener('click', async () => {
   if (result && await copy(buildReport(result, lang), $('report-btn'), { report: true })) track('copy_report');
+});
+$('card-btn')?.addEventListener('click', () => openScorecard());
+$('download-card-btn')?.addEventListener('click', () => track('download_scorecard'));
+$('copy-card-btn')?.addEventListener('click', async () => {
+  if (!cardBlob || typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) return;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': cardBlob })]);
+    flashDone($('copy-card-btn'));
+    track('copy_scorecard');
+  } catch {
+    $('download-card-btn')?.click();
+  }
+});
+$('close-card-dialog')?.addEventListener('click', () => $('card-dialog').close());
+$('card-dialog')?.addEventListener('click', e => {
+  const r = $('card-dialog').getBoundingClientRect();
+  if (e.target === $('card-dialog') && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) $('card-dialog').close();
 });
 for (const btn of document.querySelectorAll('[data-copy]')) {
   btn.addEventListener('click', async () => {
