@@ -15,7 +15,7 @@ assert(html.includes('id="geo-knowledge-matrix"'), 'Missing static GEO knowledge
 assert(html.includes('hreflang="zh-CN"'), 'Missing zh-CN hreflang on root index');
 assert(html.includes('hreflang="en"'), 'Missing en hreflang on root index');
 
-for (const file of ['public/robots.txt', 'public/llms.txt', 'public/llms-full.txt', 'public/sitemap.xml', 'public/assets/scorecard.js', 'public/assets/tools.js']) await access(file);
+for (const file of ['public/robots.txt', 'public/llms.txt', 'public/llms-full.txt', 'public/sitemap.xml', 'public/assets/scorecard.js', 'public/assets/tools.js', 'public/assets/wechat-qr.jpg']) await access(file);
 assert(html.includes('id="card-btn"'), 'Missing PNG scorecard button');
 assert(html.includes('id="card-dialog"'), 'Missing PNG scorecard dialog');
 assert(html.includes('id="action-plan"'), 'Missing dynamic action plan section');
@@ -34,6 +34,8 @@ assert(!zhHome.includes('cdn.tailwindcss.com'));
 assert(zhHome.includes('<html lang="zh-CN" data-locale="zh">'), 'Missing zh-CN locale on /zh/index.html');
 assert(zhHome.includes('https://envguard.dev/zh/'), 'Missing canonical on /zh/index.html');
 assert(zhHome.includes('FAQPage'), 'Missing Chinese FAQPage JSON-LD on /zh/index.html');
+assert(zhHome.includes('rabbitrun_777'), 'Missing WeChat contact card on /zh/index.html');
+assert(!html.includes('rabbitrun_777'), 'English root index should stay clean without Chinese WeChat card');
 
 for (const page of LANDING_PAGES) {
   const pageHtml = await readFile(`public/${page.slug}/index.html`, 'utf8');

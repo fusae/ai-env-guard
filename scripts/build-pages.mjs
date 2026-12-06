@@ -262,6 +262,21 @@ function renderZhStaticBase(template) {
     '<section id="cards" class="cards" aria-label="Diagnostics"><article class="card pending" data-check="ip" style="view-transition-name:card-ip"><div class="card-head"><h3>IP &amp; network</h3><span class="badge"></span></div><p class="result">Checking…</p></article><article class="card pending" data-check="rtc" style="view-transition-name:card-rtc"><div class="card-head"><h3>WebRTC</h3><span class="badge"></span></div><p class="result">Checking…</p></article><article class="card pending" data-check="timezone" style="view-transition-name:card-timezone"><div class="card-head"><h3>Timezone</h3><span class="badge"></span></div><p class="result">Checking…</p></article><article class="card pending" data-check="hardware" style="view-transition-name:card-hardware"><div class="card-head"><h3>Hardware &amp; automation</h3><span class="badge"></span></div><p class="result">Checking…</p></article></section>',
     '<section id="cards" class="cards" aria-label="检测项"><article class="card pending" data-check="ip" style="view-transition-name:card-ip"><div class="card-head"><h3>IP 与网络</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="rtc" style="view-transition-name:card-rtc"><div class="card-head"><h3>WebRTC</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="timezone" style="view-transition-name:card-timezone"><div class="card-head"><h3>时区</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="hardware" style="view-transition-name:card-hardware"><div class="card-head"><h3>硬件与自动化</h3><span class="badge"></span></div><p class="result">检测中…</p></article></section>'
   );
+  html = html.replace(
+    '<section id="action-plan" class="panel action-plan" hidden aria-live="polite"></section>',
+    `<section id="action-plan" class="panel action-plan" hidden aria-live="polite"></section>
+<section class="panel wechat-card" aria-labelledby="wechat-card-title">
+<div class="wechat-copy">
+<h2 id="wechat-card-title">环境排错 / 封号 / 拒付免费交流</h2>
+<p>点上方「分享」保存不含 IP 的结果图，加微信发图免费帮看环境问题，也可进 AI 防封避坑交流群（Claude / ChatGPT / Cursor / Stripe）。</p>
+<div class="wechat-actions">
+<button class="button primary" type="button" data-copy="rabbitrun_777" data-track="copy_wechat_rabbitrun_777"><span class="label"><span class="idle">复制微信号：rabbitrun_777</span><span class="done-text" aria-hidden="true">已复制 ✓</span></span></button>
+<span class="wechat-note">备注「环境检测」通过更快</span>
+</div>
+</div>
+<img class="wechat-qr" src="/assets/wechat-qr.jpg" alt="微信扫码添加 rabbitrun_777" width="112" height="112" loading="lazy">
+</section>`
+  );
 
   // Replace static GEO knowledge matrix + tax helper + guide links with pure static Chinese HTML.
   const zhMatrix = `<section id="geo-knowledge-matrix" class="panel geo-section" aria-labelledby="geo-matrix-title">
@@ -637,7 +652,8 @@ export const LEGAL_PAGES = [
       {
         heading: '问题反馈与联系',
         paragraphs: [
-          '如果你发现 ASN 误判、功能建议或希望交流排错经验，欢迎直接在开源仓库提交 Issue：<a href="https://github.com/fusae/ai-env-guard/issues" target="_blank" rel="noopener">github.com/fusae/ai-env-guard</a> 或 <a href="https://github.com/fusae/claude-env-check/issues" target="_blank" rel="noopener">github.com/fusae/claude-env-check</a>。'
+          '如果你发现 ASN 误判、功能建议或希望交流排错经验，欢迎在开源仓库提交 Issue：<a href="https://github.com/fusae/ai-env-guard/issues" target="_blank" rel="noopener">github.com/fusae/ai-env-guard</a> 或 <a href="https://github.com/fusae/claude-env-check/issues" target="_blank" rel="noopener">github.com/fusae/claude-env-check</a>。',
+          '也可添加微信 <code>rabbitrun_777</code>（备注「环境检测」）发脱敏结果图免费咨询或加入交流群。'
         ]
       }
     ]
@@ -667,7 +683,7 @@ function renderLegalPage(page) {
 <link rel="alternate" hreflang="zh-CN" href="${page.zhUrl}">
 <link rel="alternate" hreflang="x-default" href="${page.enUrl}">
 <meta name="theme-color" content="#080e19" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)"><meta name="color-scheme" content="dark light">
-<link rel="stylesheet" href="/assets/styles.css?v=8">
+<link rel="stylesheet" href="/assets/styles.css?v=9">
 </head>
 <body>
 <main class="shell">

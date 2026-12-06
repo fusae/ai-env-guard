@@ -14,7 +14,8 @@ function emptyDay(date) {
       goAdspower: 0,
       goGithub: 0,
       copyProxy: 0,
-      copyAdspower: 0
+      copyAdspower: 0,
+      copyWechat: 0
     },
     scoreBuckets: { '100': 0, '60-99': 0, '0-59': 0, incomplete: 0 },
     issues: { ip: 0, rtc: 0, timezone: 0, hardware: 0 },
@@ -39,6 +40,7 @@ function classifyAction(action) {
   if (a === 'go_github') return 'goGithub';
   if (a.startsWith('copy_proxy_')) return 'copyProxy';
   if (a.startsWith('copy_adspower_')) return 'copyAdspower';
+  if (a.startsWith('copy_wechat_')) return 'copyWechat';
   return null;
 }
 

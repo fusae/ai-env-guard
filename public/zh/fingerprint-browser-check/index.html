@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://envguard.dev/assets/social-cover.png"><meta property="og:image:secure_url" content="https://envguard.dev/assets/social-cover.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1732"><meta property="og:image:height" content="908">
 <meta property="og:image:alt" content="Illustrative red 35 and green 100 environment scores, with IP, WebRTC, timezone and hardware checks.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="浏览器指纹与多账号防关联检测：WebGL、WebDriver、时区与 WebRTC | AI Env Guard"><meta name="twitter:description" content="免费检测当前浏览器是否存在自动化 WebDriver 标记、虚拟显卡/软件渲染、时区与 IP 冲突及 WebRTC 泄露，排查多账号关联封号风险。"><meta name="twitter:image" content="https://envguard.dev/assets/social-cover.png"><meta name="twitter:image:alt" content="AI Env Guard: illustrative red and green diagnostic scores.">
-<meta name="theme-color" content="#080e19" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)"><meta name="color-scheme" content="dark light"><link rel="stylesheet" href="/assets/styles.css?v=8"><script type="module" src="/assets/app.js?v=8"></script>
+<meta name="theme-color" content="#080e19" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)"><meta name="color-scheme" content="dark light"><link rel="stylesheet" href="/assets/styles.css?v=9"><script type="module" src="/assets/app.js?v=8"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,6 +99,17 @@
 </section>
 <section id="cards" class="cards" aria-label="检测项"><article class="card pending" data-check="ip" style="view-transition-name:card-ip"><div class="card-head"><h3>IP 与网络</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="rtc" style="view-transition-name:card-rtc"><div class="card-head"><h3>WebRTC</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="timezone" style="view-transition-name:card-timezone"><div class="card-head"><h3>时区</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="hardware" style="view-transition-name:card-hardware"><div class="card-head"><h3>硬件与自动化</h3><span class="badge"></span></div><p class="result">检测中…</p></article></section>
 <section id="action-plan" class="panel action-plan" hidden aria-live="polite"></section>
+<section class="panel wechat-card" aria-labelledby="wechat-card-title">
+<div class="wechat-copy">
+<h2 id="wechat-card-title">环境排错 / 封号 / 拒付免费交流</h2>
+<p>点上方「分享」保存不含 IP 的结果图，加微信发图免费帮看环境问题，也可进 AI 防封避坑交流群（Claude / ChatGPT / Cursor / Stripe）。</p>
+<div class="wechat-actions">
+<button class="button primary" type="button" data-copy="rabbitrun_777" data-track="copy_wechat_rabbitrun_777"><span class="label"><span class="idle">复制微信号：rabbitrun_777</span><span class="done-text" aria-hidden="true">已复制 ✓</span></span></button>
+<span class="wechat-note">备注「环境检测」通过更快</span>
+</div>
+</div>
+<img class="wechat-qr" src="/assets/wechat-qr.jpg" alt="微信扫码添加 rabbitrun_777" width="112" height="112" loading="lazy">
+</section>
 <article class="panel landing-guide" aria-labelledby="guide-title">
 <h2 id="guide-title">为什么换了干净住宅 IP，多账号操作还是会被关联封禁？</h2>
 <div class="tldr-box"><span class="tldr-label">核心结论</span><p>只换 IP 不隔离浏览器环境，Cookie、本地存储、时区、WebRTC 和 WebGL 硬件指纹依然会把多个账号串在一起。先看上方「时区」和「硬件与自动化」卡片是否存在异常信号，再建立「一号一 IP 一指纹容器」的隔离规范。</p></div>

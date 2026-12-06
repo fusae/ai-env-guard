@@ -1,6 +1,6 @@
 import { recordMetric } from '../_lib/stats.js';
 
-const HIGH_INTENT_PREFIXES = ['copy_proxy_', 'copy_adspower_'];
+const HIGH_INTENT_PREFIXES = ['copy_proxy_', 'copy_adspower_', 'copy_wechat_'];
 
 function isHighIntent(action) {
   return action === 'copy' || HIGH_INTENT_PREFIXES.some(prefix => String(action || '').startsWith(prefix));
@@ -33,8 +33,9 @@ export async function onRequestPost(context) {
       context.waitUntil(recordMetric(env, funnelPayload));
     }
 
-    // Keep Feishu webhook focused on high-intent monetization actions.
+    // Keep Feishu webhook focused on high-intent monetization & private-community actions.
     if (env.FEISHU_WEBHOOK_URL && isHighIntent(action)) {
+      const label = action.startsWith('copy_wechat_') ? '💬 [复制微信号私域线索]' : '🎯 [复制专属折扣码]';
       context.waitUntil(
         fetch(env.FEISHU_WEBHOOK_URL, {
           method: 'POST',
@@ -42,7 +43,7 @@ export async function onRequestPost(context) {
           body: JSON.stringify({
             msg_type: 'text',
             content: {
-              text: `🎯 [复制专属折扣码] 动作: ${action} | 页面: ${page} | 来源: ${ref} | 地区: ${cf.country || 'Unknown'}`
+              text: `${label} 动作: ${action} | 页面: ${page} | 来源: ${ref} | 地区: ${cf.country || 'Unknown'}`
             }
           })
         }).catch(() => {})

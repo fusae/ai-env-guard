@@ -136,6 +136,17 @@ test('stats endpoint fails closed without STATS_TOKEN and aggregates channel fun
   });
   await Promise.all(pending.splice(0));
 
+  await postEvent({
+    request: Object.assign(new Request('https://example.test/api/event', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'copy_wechat_rabbitrun_777', ref: 'zhihu_q1', page: '/zh/claude-ban-check/' })
+    }), { cf: { country: 'US' } }),
+    env,
+    waitUntil
+  });
+  await Promise.all(pending.splice(0));
+
   await goRedirect({
     request: Object.assign(new Request('https://example.test/go/proxy?from=action-plan-ip&ref=zhihu_q1'), { cf: { country: 'US' } }),
     params: { target: 'proxy' },
@@ -156,6 +167,7 @@ test('stats endpoint fails closed without STATS_TOKEN and aggregates channel fun
   assert.equal(report.totals.scans, 1);
   assert.equal(report.totals.scorecards, 1);
   assert.equal(report.totals.copyProxy, 1);
+  assert.equal(report.totals.copyWechat, 1);
   assert.equal(report.totals.goProxy, 1);
   assert.equal(report.scoreBuckets['0-59'], 1);
   assert.equal(report.issues.ip, 1);
