@@ -60,6 +60,20 @@ export const LANDING_PAGES = [
       'When you run a scan on envguard.dev, the backend combines real-time Cloudflare edge ASN metadata with exact-IP reputation lookups from <code>ipapi.is</code>. Instead of guessing from neighboring IP subnets, each exact exit IP is checked individually for datacenter flags, VPN/proxy markers, company type (<code>isp</code>, <code>business</code>, or <code>hosting</code>), and ASN identity. If your proxy shows <code>Type: Hosting</code> or flags as a proxy/VPN, no amount of cookie clearing will make that IP look residential to Anthropic or Stripe.',
       'To pass strict AI signup and billing checks, verify every newly purchased proxy on this page before binding it to an account. Choose a dedicated <a href="/go/proxy?from=isp-vs-datacenter-ip" target="_blank" rel="noopener sponsored">Static Residential ISP Proxy</a> (discount code <code>GXQVUA_081067</code>) that passes the IP check with zero datacenter or proxy flags, then pair each static IP 1-to-1 with an <a href="/go/adspower?from=isp-vs-datacenter-ip" target="_blank" rel="noopener sponsored">isolated browser profile</a> (code <code>YtPJkN</code>) so timezone, WebRTC, and cookies stay permanently consistent.'
     ]
+  },
+  {
+    slug: 'ip-lookup',
+    zhSlug: 'ip-lookup',
+    tool: 'ip-lookup',
+    navLabel: 'Any IP Purity Lookup',
+    title: 'Bulk IP Purity & ASN Lookup — Check Residential ISP vs Datacenter IP | envguard.dev',
+    description: 'Check up to 5 public IPv4 or IPv6 addresses at once for datacenter ASN, VPN/proxy/Tor flags, ISP vs hosting classification, and geolocation timezone without switching proxies.',
+    h1: 'Any IP Purity & ASN Lookup: Check Up to 5 IPs Before Using Them',
+    guideTitle: 'Verify Candidate Proxy or VPS IPs Without Switching Your Browser Proxy',
+    paragraphs: [
+      'Before binding a newly purchased proxy, VPS exit node, or static IP to a Claude, ChatGPT, Cursor, or Stripe account, test the address directly in the lookup box above. Enter 1 to 5 public IPv4 or IPv6 addresses at once to inspect exact ASN ownership, company type (<code>isp</code>, <code>business</code>, or <code>hosting</code>), timezone, and <code>Datacenter</code>, <code>VPN/Proxy</code>, <code>Tor</code>, or <code>Abuser</code> risk flags.',
+      'Each IP is checked individually using exact-IP threat intelligence without fabricating a passing result if upstream data is unavailable, and queried IPs are never logged to user analytics. If your candidate IPs show up as flagged hosting or proxy ranges, switch to a dedicated <a href="/go/proxy?from=ip-lookup" target="_blank" rel="noopener sponsored">Static Residential ISP Proxy</a> (code <code>GXQVUA_081067</code>) and isolate accounts inside an <a href="/go/adspower?from=ip-lookup" target="_blank" rel="noopener sponsored">anti-detect browser container</a> (code <code>YtPJkN</code>).'
+    ]
   }
 ];
 
@@ -240,16 +254,60 @@ function renderZhHome(zhBase) {
     .replace('<!-- ZH_GUIDE_NAV_SLOT -->', renderZhNav());
 }
 
+function renderInteractiveTool(tool, lang = 'zh') {
+  if (tool === 'ip-lookup') {
+    if (lang === 'en') {
+      return `<section class="panel tool-panel" data-tool="ip-lookup" aria-labelledby="lookup-tool-title">
+<h2 id="lookup-tool-title">Batch IP Purity &amp; ASN Lookup (1–5 public IPs)</h2>
+<p class="muted">Paste any public IPv4 or IPv6 addresses (one per line or space-separated) to check ISP vs datacenter ASN, VPN/proxy flags, and timezone.</p>
+<div class="lookup-controls">
+<textarea id="lookup-input" rows="3" placeholder="e.g.\n1.1.1.1\n8.8.8.8"></textarea>
+<div class="lookup-actions">
+<button id="lookup-submit" class="button primary" type="button">Check IP purity</button>
+<button id="lookup-fill-mine" class="button" type="button">Use my current exit IP</button>
+<span id="lookup-status" class="muted" aria-live="polite"></span>
+</div>
+</div>
+<div id="lookup-results" class="lookup-results" aria-live="polite"></div>
+</section>`;
+    }
+    return `<section class="panel tool-panel" data-tool="ip-lookup" aria-labelledby="lookup-tool-title">
+<h2 id="lookup-tool-title">任意 IP 纯净度批量查询（支持一次查 1–5 个公网 IP）</h2>
+<p class="muted">粘贴候选代理 / VPS / 节点 IP（换行、空格或逗号分隔），无需切代理即可查询住宅 ISP / 机房 ASN、VPN/代理风险与标准时区。</p>
+<div class="lookup-controls">
+<textarea id="lookup-input" rows="3" placeholder="例如每行一个公网 IP：\n1.1.1.1\n8.8.8.8"></textarea>
+<div class="lookup-actions">
+<button id="lookup-submit" class="button primary" type="button">立即查纯净度</button>
+<button id="lookup-fill-mine" class="button" type="button">填入当前出口 IP</button>
+<span id="lookup-status" class="muted" aria-live="polite"></span>
+</div>
+</div>
+<div id="lookup-results" class="lookup-results" aria-live="polite"></div>
+</section>`;
+  }
+  if (tool === 'tax-free') {
+    return `<section class="panel tool-panel" data-tool="tax-free" aria-labelledby="tax-tool-title">
+<h2 id="tax-tool-title">美国 0% 免税州账单地址与邮编交互速查（一键复制）</h2>
+<p class="muted">切换 4 个常用 0% 消费税州，一键复制邮编、城市、参考账单格式与标准时区；若当前出口为美国 IP，将自动标注「✓ 匹配当前出口时区」。</p>
+<div id="tax-tool-tabs" class="tax-tabs" role="tablist" aria-label="免税州切换"></div>
+<div id="tax-tool-body"></div>
+</section>`;
+  }
+  return '';
+}
+
 function renderEnLandingPage(template, page) {
   const url = `${ORIGIN}/${page.slug}/`;
   const zhUrl = page.zhSlug ? `${ORIGIN}/zh/${page.zhSlug}/` : `${ORIGIN}/zh/`;
   const breadcrumbHtml = `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">AI Env Guard</a><span>/</span><span>${page.navLabel}</span></nav>`;
+  const toolHtml = renderInteractiveTool(page.tool, 'en');
   const guideHtml = [
+    toolHtml,
     `<article class="panel landing-guide" aria-labelledby="guide-title">`,
     `<h2 id="guide-title">${page.guideTitle}</h2>`,
     ...page.paragraphs.map(p => `<p>${p}</p>`),
     `</article>`
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 
   let html = template;
   html = html.replace('<html lang="en">', '<html lang="en" data-landing="true">');
@@ -300,7 +358,9 @@ function renderZhLandingPage(zhBase, page) {
     ? `<h3>常见问题</h3>\n<div class="guide-faq">\n${page.faqs.map((item, i) => `<details${i === 0 ? ' open' : ''}><summary>${item.q}</summary><p>${item.a}</p></details>`).join('\n')}\n</div>`
     : '';
 
+  const toolHtml = renderInteractiveTool(page.tool, 'zh');
   const guideHtml = [
+    toolHtml,
     `<article class="panel landing-guide" aria-labelledby="guide-title">`,
     `<h2 id="guide-title">${page.guideTitle}</h2>`,
     `<div class="tldr-box"><span class="tldr-label">核心结论</span><p>${page.tldr}</p></div>`,

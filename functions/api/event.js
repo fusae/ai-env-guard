@@ -1,3 +1,5 @@
+import { recordMetric } from '../_lib/stats.js';
+
 const HIGH_INTENT_PREFIXES = ['copy_proxy_', 'copy_adspower_'];
 
 function isHighIntent(action) {
@@ -14,8 +16,7 @@ export async function onRequestPost(context) {
     const page = String(body.page || '/').slice(0, 120);
     const lang = String(body.lang || 'unknown').slice(0, 8);
 
-    // Privacy-safe structured funnel log (no IP, no ASN, no user-identifying data).
-    console.log(JSON.stringify({
+    const funnelPayload = {
       type: 'funnel_event',
       action,
       page,
@@ -24,7 +25,13 @@ export async function onRequestPost(context) {
       country: cf.country || 'Unknown',
       scoreBucket: body.scoreBucket || undefined,
       issues: Array.isArray(body.issues) ? body.issues.slice(0, 4) : undefined
-    }));
+    };
+    // Privacy-safe structured funnel log (no IP, no ASN, no user-identifying data).
+    console.log(JSON.stringify(funnelPayload));
+
+    if (env.STATS_KV && context.waitUntil) {
+      context.waitUntil(recordMetric(env, funnelPayload));
+    }
 
     // Keep Feishu webhook focused on high-intent monetization actions.
     if (env.FEISHU_WEBHOOK_URL && isHighIntent(action)) {

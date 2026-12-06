@@ -15,7 +15,7 @@ assert(html.includes('id="geo-knowledge-matrix"'), 'Missing static GEO knowledge
 assert(html.includes('hreflang="zh-CN"'), 'Missing zh-CN hreflang on root index');
 assert(html.includes('hreflang="en"'), 'Missing en hreflang on root index');
 
-for (const file of ['public/robots.txt', 'public/llms.txt', 'public/llms-full.txt', 'public/sitemap.xml', 'public/assets/scorecard.js']) await access(file);
+for (const file of ['public/robots.txt', 'public/llms.txt', 'public/llms-full.txt', 'public/sitemap.xml', 'public/assets/scorecard.js', 'public/assets/tools.js']) await access(file);
 assert(html.includes('id="card-btn"'), 'Missing PNG scorecard button');
 assert(html.includes('id="card-dialog"'), 'Missing PNG scorecard dialog');
 assert(html.includes('id="action-plan"'), 'Missing dynamic action plan section');
@@ -55,6 +55,11 @@ for (const page of ZH_LANDING_PAGES) {
   assert(pageHtml.includes('"BreadcrumbList"'), `Missing BreadcrumbList JSON-LD for /zh/${page.slug}`);
   assert(sitemap.includes(`https://envguard.dev/zh/${page.slug}/`), `Missing /zh/${page.slug}/ in sitemap.xml`);
 }
+
+const zhLookup = await readFile('public/zh/ip-lookup/index.html', 'utf8');
+assert(zhLookup.includes('data-tool="ip-lookup"'), 'Missing interactive IP lookup widget on /zh/ip-lookup/');
+const zhTax = await readFile('public/zh/us-tax-free-zip/index.html', 'utf8');
+assert(zhTax.includes('data-tool="tax-free"'), 'Missing interactive tax-free widget on /zh/us-tax-free-zip/');
 
 const image = await readFile('public/assets/social-cover.png');
 assert(image.length < 5_000_000, 'Social cover must remain below 5 MB');

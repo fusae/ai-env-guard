@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://envguard.dev/assets/social-cover.png"><meta property="og:image:secure_url" content="https://envguard.dev/assets/social-cover.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1732"><meta property="og:image:height" content="908">
 <meta property="og:image:alt" content="Illustrative red 35 and green 100 environment scores, with IP, WebRTC, timezone and hardware checks.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="美国 0% 免税州邮编与账单地址速查（OR/DE/MT/NH）— AI 订阅省税防拒付 | AI Env Guard"><meta name="twitter:description" content="一键复制美国 4 大 0% 消费税免税州邮编与标准时区（俄勒冈 OR 97204、特拉华 DE 19801、蒙大拿 MT 59101、新罕布什尔 NH 03101），同步检测 Claude / ChatGPT / Cursor Stripe 绑卡环境。"><meta name="twitter:image" content="https://envguard.dev/assets/social-cover.png"><meta name="twitter:image:alt" content="AI Env Guard: illustrative red and green diagnostic scores.">
-<meta name="theme-color" content="#080e19" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)"><meta name="color-scheme" content="dark light"><link rel="stylesheet" href="/assets/styles.css?v=7"><script type="module" src="/assets/app.js?v=7"></script>
+<meta name="theme-color" content="#080e19" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)"><meta name="color-scheme" content="dark light"><link rel="stylesheet" href="/assets/styles.css?v=8"><script type="module" src="/assets/app.js?v=8"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,6 +99,12 @@
 </section>
 <section id="cards" class="cards" aria-label="检测项"><article class="card pending" data-check="ip" style="view-transition-name:card-ip"><div class="card-head"><h3>IP 与网络</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="rtc" style="view-transition-name:card-rtc"><div class="card-head"><h3>WebRTC</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="timezone" style="view-transition-name:card-timezone"><div class="card-head"><h3>时区</h3><span class="badge"></span></div><p class="result">检测中…</p></article><article class="card pending" data-check="hardware" style="view-transition-name:card-hardware"><div class="card-head"><h3>硬件与自动化</h3><span class="badge"></span></div><p class="result">检测中…</p></article></section>
 <section id="action-plan" class="panel action-plan" hidden aria-live="polite"></section>
+<section class="panel tool-panel" data-tool="tax-free" aria-labelledby="tax-tool-title">
+<h2 id="tax-tool-title">美国 0% 免税州账单地址与邮编交互速查（一键复制）</h2>
+<p class="muted">切换 4 个常用 0% 消费税州，一键复制邮编、城市、参考账单格式与标准时区；若当前出口为美国 IP，将自动标注「✓ 匹配当前出口时区」。</p>
+<div id="tax-tool-tabs" class="tax-tabs" role="tablist" aria-label="免税州切换"></div>
+<div id="tax-tool-body"></div>
+</section>
 <article class="panel landing-guide" aria-labelledby="guide-title">
 <h2 id="guide-title">订阅 Claude Pro / ChatGPT Plus / Cursor 填哪个美国免税州邮编最稳？</h2>
 <div class="tldr-box"><span class="tldr-label">核心结论</span><p>美国本土最常用的 4 个 0% 州消费税免税州是俄勒冈（OR 97204）、特拉华（DE 19801）、蒙大拿（MT 59101）与新罕布什尔（NH 03101）。只填免税州还不够——把出口 IP 区域、浏览器时区与免税州对齐，才能既省 7%–10% 州税又降低 Stripe 拒付率。</p></div>
@@ -175,6 +181,7 @@
 <a href="/zh/stripe-card-declined/">Stripe 报错 Card Declined</a>
 <a href="/zh/us-tax-free-zip/" class="active" aria-current="page">美国 0% 免税州邮编速查</a>
 <a href="/zh/chatgpt-captcha-loop/">ChatGPT 无限验证与降智</a>
+<a href="/zh/ip-lookup/">任意 IP 纯净度查询</a>
 </nav>
 </section>
 <footer class="panel footer" style="view-transition-name:footer"><h2 data-i18n="terminalTitle">Claude Code 和 API 客户端不一定走浏览器代理。</h2><a id="github-link" class="button" href="/go/github?from=zh-footer" target="_blank" rel="noopener" data-i18n="github">终端自检工具 ↗</a></footer>

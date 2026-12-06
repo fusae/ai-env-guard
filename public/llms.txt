@@ -22,6 +22,7 @@
 - [Stripe 报错 Card Declined](https://envguard.dev/zh/stripe-card-declined/): 订阅 Claude Pro、ChatGPT Plus、Cursor 时 Stripe 提示 Your card has been declined？3 秒检测机房 IP、WebRTC 泄露、时区冲突与美国 0% 免税州邮编一致性。
 - [美国 0% 免税州邮编速查](https://envguard.dev/zh/us-tax-free-zip/): 一键复制美国 4 大 0% 消费税免税州邮编与标准时区（俄勒冈 OR 97204、特拉华 DE 19801、蒙大拿 MT 59101、新罕布什尔 NH 03101），同步检测 Claude / ChatGPT / Cursor Stripe 绑卡环境。
 - [ChatGPT 无限验证与降智](https://envguard.dev/zh/chatgpt-captcha-loop/): ChatGPT 每次发消息都弹 Cloudflare / Arkose 人机验证，或者 Plus 账号突然变笨被降智？3 秒免费检测出口 IP 机房 ASN、WebRTC 泄露与浏览器指纹信号。
+- [任意 IP 纯净度查询](https://envguard.dev/zh/ip-lookup/): 免费输入任意公网 IPv4/IPv6（支持一次批量查 5 个），实时检测住宅 ISP vs 机房 Hosting ASN、VPN/代理/Tor 风险标记、国家地区与标准时区，选代理/VPS 前先查纯净度。
 
 ## English Diagnostic Pages
 
@@ -30,6 +31,7 @@
 - [Stripe Decline Check](https://envguard.dev/stripe-decline-check/): Troubleshoot "Your card has been declined" on Claude Pro, Cursor, Kiro, and ChatGPT Plus. Check Stripe Radar IP ASN, timezone mismatch, WebRTC leaks, and US 0% tax states.
 - [Claude Code Proxy Test](https://envguard.dev/claude-code-proxy-test/): Fix "Region not supported" in Claude Code and AI CLIs. Audit browser proxy leaks here and verify terminal HTTP_PROXY / HTTPS_PROXY egress with claude-env-check.
 - [ISP vs Datacenter IP](https://envguard.dev/isp-vs-datacenter-ip/): Instantly test whether your proxy is a true Static Residential ISP IP or a mislabeled Datacenter hosting ASN using Cloudflare ASN and ipapi.is threat intelligence.
+- [Any IP Purity Lookup](https://envguard.dev/ip-lookup/): Check up to 5 public IPv4 or IPv6 addresses at once for datacenter ASN, VPN/proxy/Tor flags, ISP vs hosting classification, and geolocation timezone without switching proxies.
 
 ## 配套开源终端工具（CLI Proxy Checker）
 

@@ -173,6 +173,34 @@ h1 { font-size: clamp(28px, 4.7vw, 46px); line-height: 1.15; letter-spacing: -.0
 .card-dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .card-dialog-actions .subtle { margin-left: auto; }
 
+/* ---------- Interactive standalone tools (IP Lookup & US Tax-Free Helper) ---------- */
+.tool-panel { margin-top: 22px; padding: 22px 24px; border-color: var(--line-strong); border-left: 3px solid var(--mint); }
+.tool-panel h2 { font-size: 18px; line-height: 1.4; margin-bottom: 8px; }
+.lookup-controls { display: grid; gap: 10px; margin-top: 12px; }
+.lookup-controls textarea { margin-bottom: 0; font-family: "SFMono-Regular", Consolas, monospace; font-size: 13px; min-height: 82px; }
+.lookup-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.lookup-results { display: grid; gap: 10px; margin-top: 14px; }
+.lookup-item { border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: 10px; background: var(--field); padding: 14px 16px; }
+.lookup-item.ok { border-left-color: var(--mint); }
+.lookup-item.warn { border-left-color: var(--amber); }
+.lookup-item.danger { border-left-color: var(--red); }
+.lookup-item-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+.lookup-item .detail { margin: 0; color: var(--body); font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; line-height: 1.75; white-space: pre-line; }
+.lookup-fix { border: 1px solid var(--danger-line); border-radius: 10px; background: var(--danger-bg); padding: 14px 16px; display: grid; gap: 10px; }
+.lookup-fix p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text); }
+
+.tax-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.tax-tab { padding: 8px 13px; font-size: 13px; }
+.tax-tool-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.tax-tool-meta strong { font-size: 15px; color: var(--text); }
+.tax-sample-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tax-sample-card { border: 1px solid var(--line); border-radius: 10px; background: var(--field); padding: 14px 16px; display: grid; gap: 8px; }
+.tax-sample-head { font-size: 14px; font-weight: 700; color: var(--text); }
+.tax-sample-card .mono { margin: 0; white-space: pre-line; color: var(--text); font-size: 13px; }
+.tax-sample-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.tax-sample-btns .button { padding: 6px 10px; font-size: 12px; }
+@media (max-width: 700px) { .tax-sample-grid { grid-template-columns: 1fr; } }
+
 /* ---------- Static GEO knowledge matrix & tax helper ---------- */
 .geo-section { margin-top: 24px; padding: 24px; }
 .geo-section h2 { font-size: 18px; line-height: 1.4; margin-bottom: 8px; }

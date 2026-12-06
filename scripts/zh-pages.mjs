@@ -479,6 +479,7 @@ export const ZH_LANDING_PAGES = [
   },
   {
     slug: 'us-tax-free-zip',
+    tool: 'tax-free',
     navLabel: '美国 0% 免税州邮编速查',
     title: '美国 0% 免税州邮编与账单地址速查（OR/DE/MT/NH）— AI 订阅省税防拒付 | AI Env Guard',
     description: '一键复制美国 4 大 0% 消费税免税州邮编与标准时区（俄勒冈 OR 97204、特拉华 DE 19801、蒙大拿 MT 59101、新罕布什尔 NH 03101），同步检测 Claude / ChatGPT / Cursor Stripe 绑卡环境。',
@@ -542,6 +543,42 @@ export const ZH_LANDING_PAGES = [
       {
         q: '如果手机 App 正常但电脑网页版一直弹验证，是什么原因？',
         a: '常见原因有两个：一是电脑端浏览器走了不同的共享节点或存在 WebRTC 泄露；二是电脑浏览器装了脚本类扩展触发了前端反自动化检测。在电脑浏览器打开本页即可一眼分清。'
+      }
+    ]
+  },
+  {
+    slug: 'ip-lookup',
+    enSlug: 'ip-lookup',
+    tool: 'ip-lookup',
+    navLabel: '任意 IP 纯净度查询',
+    title: '任意 IP 纯净度与住宅/机房 ASN 批量查询工具（免费免登录）| AI Env Guard',
+    description: '免费输入任意公网 IPv4/IPv6（支持一次批量查 5 个），实时检测住宅 ISP vs 机房 Hosting ASN、VPN/代理/Tor 风险标记、国家地区与标准时区，选代理/VPS 前先查纯净度。',
+    h1: '任意 IP 纯净度在线查询：一键批量查住宅 ISP、机房 ASN 与代理风险',
+    guideTitle: '不用来回切代理：直接输入候选 IP，3 秒筛出真正干净的住宅出口',
+    tldr: '买独享 IP、挑 VPS 或对比多个机场落地节点时，直接在上方输入 1–5 个候选公网 IP 即可查出每个 IP 的精确 ASN、运营商/机房分类、VPN/Proxy/Tor/Abuser 风险标记及对应时区，所有查询均不记录原始 IP，上游异常时绝不伪造绿灯。',
+    paragraphs: [
+      '以前判断几个备选节点或刚买的代理 IP 干不干净，必须先把代理一个个配置进浏览器再打开检测页，既耗时又容易把还没测干净的脏 IP 直接暴露给已登录的 AI 账号。现在你可以在本页顶部直接粘贴任意 1–5 个公网 IPv4 / IPv6 地址，一次性批量拉取每个 IP 的真实 ASN、归属机构、<code>isp / business / hosting</code> 类型以及 <code>Datacenter / VPN / Proxy / Tor / Abuser</code> 标记。',
+      '为什么一定要按单个 IP 实查？因为不少代理商把云主机或虚拟化机房段包装成「美国家宽 / 原生住宅 IP」售卖；只要在上方测出 <code>Hosting</code>、<code>Datacenter</code> 或 <code>VPN/Proxy</code> 标红，用来注册 Claude、订阅 Cursor 或走 Stripe 结账依然极易触发秒封或拒付。同时核对查询结果返回的 <code>Timezone</code>，也能提前知道这个 IP 应该匹配哪个美国免税州邮编。',
+      '如果手头测完一圈全是机房或高风险代理段，建议直接换用正规独享 <a href="/go/proxy?from=zh-ip-lookup" target="_blank" rel="noopener sponsored">静态住宅 ISP 代理</a>（优惠码 <code>GXQVUA_081067</code>），买完后把 IP 贴进本页核验为绿色非机房，再放进 <a href="/go/adspower?from=zh-ip-lookup" target="_blank" rel="noopener sponsored">AdsPower 独立浏览器容器</a>（推荐码 <code>YtPJkN</code>）里绑定使用。'
+    ],
+    checklist: [
+      '支持一次粘贴 1–5 个公网 IPv4 / IPv6（换行、空格或逗号分隔均可），也可以一键填入你当前的出口 IP。',
+      '重点看类型是否为「运营商（ISP）」或「商业宽带（Business）」，且风险标记为「无」。',
+      '若看到「高危 / 机房或代理」，避免拿它去注册 Claude、ChatGPT、Cursor 新号或绑定 Stripe 卡片。',
+      '记下查询结果里的标准时区（如 America/Los_Angeles / America/New_York），结账前把浏览器时区和免税州邮编对齐。'
+    ],
+    faqs: [
+      {
+        q: '在这里批量查询我的代理 IP，网站会保存我输入的 IP 吗？',
+        a: '不会保存用户查询日志或关联账号。服务端仅针对单 IP 做短期威胁情报缓存以节省上游配额，统计事件只记录查询个数和高危个数，绝不记录你输入的任何 IP 地址。'
+      },
+      {
+        q: '为什么查同一个 C 段里的两个 IP，一个干净一个却是高危？',
+        a: '威胁情报库（如 ipapi.is）对 VPN、代理池和滥用记录精确到单个 IP，因此本站拒绝用邻居网段猜测，严格逐个 IP 独立核查。'
+      },
+      {
+        q: '查出来的 IP 显示「纯净（非机房/代理）」，就一定不会封号了吗？',
+        a: '干净 IP 只是最关键的第一关。正式登录或支付前，请把该 IP 配进目标浏览器再跑一遍本页最上方的 4 项完整检测，确保 WebRTC 零公网泄露、时区一致且无自动化指纹异常。'
       }
     ]
   }

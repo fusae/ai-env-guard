@@ -1,3 +1,5 @@
+import { recordMetric } from '../_lib/stats.js';
+
 const TARGET_MAP = {
   proxy: 'https://proxy-seller.com/?partner=F6F5FDFC472746E9',
   adspower: 'https://www.adspower.net/share/YtPJkN',
@@ -14,6 +16,14 @@ export async function onRequestGet(context) {
   const fromIssue = url.searchParams.get('from') || 'direct';
   const refChannel = url.searchParams.get('ref') || 'organic';
   const cf = request.cf || {};
+
+  if (env.STATS_KV && context.waitUntil) {
+    context.waitUntil(recordMetric(env, {
+      action: `go_${targetKey}`,
+      ref: refChannel,
+      page: `/from/${fromIssue}`
+    }));
+  }
 
   // 异步推送飞书高意向转化提醒（不阻塞用户跳转速度）
   if (env.FEISHU_WEBHOOK_URL) {

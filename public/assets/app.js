@@ -1,6 +1,7 @@
-import { chooseLanguage, translate } from './i18n.js?v=7';
-import { assess, buildReport, detectHardware, detectWebRTC } from './diagnostics.js?v=7';
-import { buildActionPlan, buildScorecardModel, renderScorecardCanvas } from './scorecard.js?v=7';
+import { chooseLanguage, translate } from './i18n.js?v=8';
+import { assess, buildReport, detectHardware, detectWebRTC } from './diagnostics.js?v=8';
+import { buildActionPlan, buildScorecardModel, renderScorecardCanvas } from './scorecard.js?v=8';
+import { initPageTools } from './tools.js?v=8';
 
 const $ = id => document.getElementById(id);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -348,7 +349,7 @@ async function openScorecard() {
   track('open_scorecard', { scoreBucket: model.scoreValue === null ? 'incomplete' : String(model.scoreValue) });
 }
 
-function render() { renderSummary(); renderCards(); renderActionPlan(); }
+function render() { renderSummary(); renderCards(); renderActionPlan(); document.dispatchEvent(new Event('envguard:scan-updated')); }
 
 /* ---------- Scan ---------- */
 // A network change in the middle of a scan would mix two networks; run once more when this one ends.
@@ -467,5 +468,6 @@ document.addEventListener('visibilitychange', () => {
 addEventListener('online', autoScan);
 navigator.connection?.addEventListener?.('change', () => { if (document.visibilityState === 'visible') autoScan(); });
 
+initPageTools({ getLang: () => lang, getSnapshot: () => snapshot, copy, track, promoUrl, flashDone });
 applyLanguage();
 runScan();
