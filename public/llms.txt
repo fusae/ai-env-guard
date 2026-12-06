@@ -32,6 +32,11 @@
 - [Claude Code Proxy Test](https://envguard.dev/claude-code-proxy-test/): Fix "Region not supported" in Claude Code and AI CLIs. Audit browser proxy leaks here and verify terminal HTTP_PROXY / HTTPS_PROXY egress with claude-env-check.
 - [ISP vs Datacenter IP](https://envguard.dev/isp-vs-datacenter-ip/): Instantly test whether your proxy is a true Static Residential ISP IP or a mislabeled Datacenter hosting ASN using Cloudflare ASN and ipapi.is threat intelligence.
 - [Any IP Purity Lookup](https://envguard.dev/ip-lookup/): Check up to 5 public IPv4 or IPv6 addresses at once for datacenter ASN, VPN/proxy/Tor flags, ISP vs hosting classification, and geolocation timezone without switching proxies.
+- [Claude Account Disabled](https://envguard.dev/claude-account-disabled/): Diagnose why Anthropic shows "Your account has been disabled" right after signup or Pro billing. Check hosting ASNs, WebRTC public IP leaks, timezone mismatch, and CLI proxy leaks in 3 seconds.
+- [OpenAI / Codex 403 Region](https://envguard.dev/openai-unsupported-region/): Troubleshoot HTTP 403 unsupported_country_region_territory in OpenAI API, Codex CLI, and SDKs. Verify browser proxy vs terminal shell egress, IPv6 leaks, and supported regions.
+- [Stripe Card Declined](https://envguard.dev/stripe-card-declined/): Card has balance but Stripe declines payment on Claude Pro, Cursor, or ChatGPT Plus? Check hosting ASN, WebRTC leaks, timezone mismatch, and US 0% tax state alignment.
+- [US 0% Sales Tax ZIPs](https://envguard.dev/us-tax-free-zip/): Interactive reference for the 4 main US 0% sales-tax states (Oregon OR 97204, Delaware DE 19801, Montana MT 59101, New Hampshire NH 03101) with timezone matching for Stripe AI billing.
+- [ChatGPT CAPTCHA Loop](https://envguard.dev/chatgpt-captcha-loop/): Stuck in Cloudflare or Arkose CAPTCHA loops on ChatGPT, or noticing sudden response quality downgrades? Scan your exit IP ASN, WebRTC leak, and browser automation signals in 3 seconds.
 
 ## 配套开源终端工具（CLI Proxy Checker）
 

@@ -1,7 +1,7 @@
 import { readFile, access } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { messages } from '../public/assets/i18n.js';
-import { LANDING_PAGES, ZH_LANDING_PAGES } from './build-pages.mjs';
+import { LANDING_PAGES, LEGAL_PAGES, ZH_LANDING_PAGES } from './build-pages.mjs';
 
 const html = await readFile('public/index.html', 'utf8');
 assert(!html.includes('cdn.tailwindcss.com'));
@@ -60,6 +60,13 @@ const zhLookup = await readFile('public/zh/ip-lookup/index.html', 'utf8');
 assert(zhLookup.includes('data-tool="ip-lookup"'), 'Missing interactive IP lookup widget on /zh/ip-lookup/');
 const zhTax = await readFile('public/zh/us-tax-free-zip/index.html', 'utf8');
 assert(zhTax.includes('data-tool="tax-free"'), 'Missing interactive tax-free widget on /zh/us-tax-free-zip/');
+const enTax = await readFile('public/us-tax-free-zip/index.html', 'utf8');
+assert(enTax.includes('data-tool="tax-free"'), 'Missing interactive tax-free widget on /us-tax-free-zip/');
+for (const page of LEGAL_PAGES) {
+  const legalHtml = await readFile(page.outPath, 'utf8');
+  assert(legalHtml.includes(page.url), `Missing canonical on ${page.outPath}`);
+  assert(sitemap.includes(page.url), `Missing ${page.url} in sitemap.xml`);
+}
 
 const image = await readFile('public/assets/social-cover.png');
 assert(image.length < 5_000_000, 'Social cover must remain below 5 MB');

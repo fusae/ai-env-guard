@@ -377,6 +377,7 @@ export const ZH_LANDING_PAGES = [
   },
   {
     slug: 'claude-account-disabled',
+    enSlug: 'claude-account-disabled',
     navLabel: 'Claude 报错 Account Disabled',
     title: 'Claude 提示 Your account has been disabled 怎么办？封号原因与环境自检 | AI Env Guard',
     description: '遇到 Claude 报错 Your account has been disabled（账号已停用）？3 秒排查共享机房 ASN、WebRTC 公网泄露、跨区登录与多号关联，避免换号重蹈覆辙。',
@@ -411,6 +412,7 @@ export const ZH_LANDING_PAGES = [
   },
   {
     slug: 'openai-unsupported-region',
+    enSlug: 'openai-unsupported-region',
     navLabel: 'OpenAI/Codex 403 地区限制',
     title: 'OpenAI / Codex CLI 报错 unsupported_country_region_territory (403) 排查 | AI Env Guard',
     description: '调用 OpenAI API、Codex CLI 或登录 ChatGPT 时遇到 403 unsupported_country_region_territory？3 秒排查浏览器代理、终端环境变量、IPv6 旁路与机房 IP 风险。',
@@ -445,6 +447,7 @@ export const ZH_LANDING_PAGES = [
   },
   {
     slug: 'stripe-card-declined',
+    enSlug: 'stripe-card-declined',
     navLabel: 'Stripe 报错 Card Declined',
     title: 'Stripe 提示 Your card has been declined 虚拟卡拒付排查与修复 | AI Env Guard',
     description: '订阅 Claude Pro、ChatGPT Plus、Cursor 时 Stripe 提示 Your card has been declined？3 秒检测机房 IP、WebRTC 泄露、时区冲突与美国 0% 免税州邮编一致性。',
@@ -479,6 +482,7 @@ export const ZH_LANDING_PAGES = [
   },
   {
     slug: 'us-tax-free-zip',
+    enSlug: 'us-tax-free-zip',
     tool: 'tax-free',
     navLabel: '美国 0% 免税州邮编速查',
     title: '美国 0% 免税州邮编与账单地址速查（OR/DE/MT/NH）— AI 订阅省税防拒付 | AI Env Guard',
@@ -514,6 +518,7 @@ export const ZH_LANDING_PAGES = [
   },
   {
     slug: 'chatgpt-captcha-loop',
+    enSlug: 'chatgpt-captcha-loop',
     navLabel: 'ChatGPT 无限验证与降智',
     title: 'ChatGPT 一直弹人机验证 / 回答变笨降智怎么办？3 秒检测 IP 风险 | AI Env Guard',
     description: 'ChatGPT 每次发消息都弹 Cloudflare / Arkose 人机验证，或者 Plus 账号突然变笨被降智？3 秒免费检测出口 IP 机房 ASN、WebRTC 泄露与浏览器指纹信号。',

@@ -74,6 +74,77 @@ export const LANDING_PAGES = [
       'Before binding a newly purchased proxy, VPS exit node, or static IP to a Claude, ChatGPT, Cursor, or Stripe account, test the address directly in the lookup box above. Enter 1 to 5 public IPv4 or IPv6 addresses at once to inspect exact ASN ownership, company type (<code>isp</code>, <code>business</code>, or <code>hosting</code>), timezone, and <code>Datacenter</code>, <code>VPN/Proxy</code>, <code>Tor</code>, or <code>Abuser</code> risk flags.',
       'Each IP is checked individually using exact-IP threat intelligence without fabricating a passing result if upstream data is unavailable, and queried IPs are never logged to user analytics. If your candidate IPs show up as flagged hosting or proxy ranges, switch to a dedicated <a href="/go/proxy?from=ip-lookup" target="_blank" rel="noopener sponsored">Static Residential ISP Proxy</a> (code <code>GXQVUA_081067</code>) and isolate accounts inside an <a href="/go/adspower?from=ip-lookup" target="_blank" rel="noopener sponsored">anti-detect browser container</a> (code <code>YtPJkN</code>).'
     ]
+  },
+  {
+    slug: 'claude-account-disabled',
+    zhSlug: 'claude-account-disabled',
+    navLabel: 'Claude Account Disabled',
+    title: 'Claude "Your account has been disabled" Fix — Check IP, WebRTC & CLI Leaks | envguard.dev',
+    description: 'Diagnose why Anthropic shows "Your account has been disabled" right after signup or Pro billing. Check hosting ASNs, WebRTC public IP leaks, timezone mismatch, and CLI proxy leaks in 3 seconds.',
+    h1: 'Claude "Your account has been disabled"? Audit These 4 Signals Before Retrying',
+    guideTitle: 'Why Re-Registering on the Same Network Triggers Another Instant Disable',
+    paragraphs: [
+      'When Anthropic displays <code>Your account has been disabled</code> shortly after registration or upgrading to Claude Pro, the automated risk model has usually flagged the underlying network or browser session rather than your prompt text. Immediately registering a second email in the same browser and VPN route almost always leads to another disable because the exit ASN, WebRTC behavior, and browser fingerprint remain unchanged.',
+      'Use the live 4-check scanner above to pinpoint the exact trigger before opening a support appeal or creating a clean environment. First, verify that your exit IP is not classified as a datacenter hosting range or shared VPN/proxy ASN. Second, confirm zero extra public IPv4/IPv6 addresses leak through WebRTC STUN and that browser timezone matches exit IP geolocation. Third, if you use Claude Code in the terminal, ensure your shell does not bypass browser proxy rules.',
+      'To build a clean setup, switch from shared cloud/VPN exits to a dedicated <a href="/go/proxy?from=claude-account-disabled" target="_blank" rel="noopener sponsored">Static Residential ISP Proxy</a> (code <code>GXQVUA_081067</code>), isolate each session inside an <a href="/go/adspower?from=claude-account-disabled" target="_blank" rel="noopener sponsored">anti-detect browser profile</a> (code <code>YtPJkN</code>) with WebRTC locked and auto timezone sync enabled, and verify terminal egress with <a href="/go/github?from=claude-account-disabled" target="_blank" rel="noopener"><code>claude-env-check</code></a>.'
+    ]
+  },
+  {
+    slug: 'openai-unsupported-region',
+    zhSlug: 'openai-unsupported-region',
+    navLabel: 'OpenAI / Codex 403 Region',
+    title: 'Fix OpenAI & Codex CLI 403 unsupported_country_region_territory | envguard.dev',
+    description: 'Troubleshoot HTTP 403 unsupported_country_region_territory in OpenAI API, Codex CLI, and SDKs. Verify browser proxy vs terminal shell egress, IPv6 leaks, and supported regions.',
+    h1: 'OpenAI / Codex CLI 403 unsupported_country_region_territory: Fix Browser & Shell Leaks',
+    guideTitle: 'Why ChatGPT Works in the Browser While Codex CLI & API Return 403',
+    paragraphs: [
+      'Hitting <code>403 unsupported_country_region_territory</code> in Codex CLI, Python/Node.js OpenAI SDKs, or local IDE integrations while ChatGPT works fine in Chrome is almost always caused by process isolation. Browser proxy extensions only route browser traffic—your terminal shell sends requests directly through your local ISP unless explicit <code>HTTPS_PROXY</code> / <code>ALL_PROXY</code> variables or system-wide TUN routing are active.',
+      'Even with TUN enabled, two subtle issues regularly cause 403 region errors: unproxied IPv6 egress bypassing an IPv4-only proxy rule, or an exit node located in an unsupported territory (such as Hong Kong or restricted regions) selected by latency auto-routing.',
+      'Check the live browser scan above to verify your exit country and ASN reputation (use a dedicated <a href="/go/proxy?from=openai-unsupported-region" target="_blank" rel="noopener sponsored">Static Residential ISP Proxy</a>, code <code>GXQVUA_081067</code>, in a supported region like the US, Japan, or Singapore), then run our zero-dependency CLI checker <a href="/go/github?from=openai-unsupported-region" target="_blank" rel="noopener"><code>claude-env-check</code></a> inside the exact terminal where you run Codex CLI or OpenAI scripts.'
+    ]
+  },
+  {
+    slug: 'stripe-card-declined',
+    zhSlug: 'stripe-card-declined',
+    navLabel: 'Stripe Card Declined',
+    title: 'Stripe "Your card has been declined" on AI Subscriptions — Radar Risk Check | envguard.dev',
+    description: 'Card has balance but Stripe declines payment on Claude Pro, Cursor, or ChatGPT Plus? Check hosting ASN, WebRTC leaks, timezone mismatch, and US 0% tax state alignment.',
+    h1: 'Stripe "Your card has been declined"? Diagnose Radar Risk Signals Before Retrying',
+    guideTitle: 'How to Tell Bank Declines Apart from Stripe Radar Environment Blocks',
+    paragraphs: [
+      'When your card has plenty of balance yet Stripe immediately returns <code>Your card has been declined</code> on Claude Pro, Cursor Pro, or ChatGPT Plus, check your card issuer app first. If no authorization attempt even reached the bank, the charge was blocked upstream by <strong>Stripe Radar</strong> based on session risk signals rather than insufficient funds.',
+      'Stripe Radar correlates exit IP classification, WebRTC candidates, browser timezone, billing ZIP, and retry velocity. Checking out from a shared VPN or cloud datacenter ASN, leaking a second public IP via WebRTC, or submitting a US billing ZIP while your browser clock reports another continent frequently triggers a hard decline. Rapidly retrying three or more times puts both card fingerprint and IP subnet on temporary cooldown.',
+      'Pause retries, run the 4 checks above until all indicators are clean, and align your environment: use a dedicated <a href="/go/proxy?from=stripe-card-declined" target="_blank" rel="noopener sponsored">Static Residential ISP IP</a> (code <code>GXQVUA_081067</code>), lock WebRTC and timezone inside an <a href="/go/adspower?from=stripe-card-declined" target="_blank" rel="noopener sponsored">isolated browser profile</a> (code <code>YtPJkN</code>), and verify a consistent <a href="/us-tax-free-zip/">US 0% sales-tax billing state</a> matched to your exit IP timezone.'
+    ]
+  },
+  {
+    slug: 'us-tax-free-zip',
+    zhSlug: 'us-tax-free-zip',
+    tool: 'tax-free',
+    navLabel: 'US 0% Sales Tax ZIPs',
+    title: 'US 0% Sales Tax States & Billing ZIP Reference (OR, DE, MT, NH) | envguard.dev',
+    description: 'Interactive reference for the 4 main US 0% sales-tax states (Oregon OR 97204, Delaware DE 19801, Montana MT 59101, New Hampshire NH 03101) with timezone matching for Stripe AI billing.',
+    h1: 'US 0% Sales Tax States & Timezone Reference (OR · DE · MT · NH)',
+    guideTitle: 'Matching US 0% Sales-Tax States with Your Exit IP Timezone on Stripe',
+    paragraphs: [
+      'Four US states—<strong>Oregon (OR)</strong>, <strong>Delaware (DE)</strong>, <strong>Montana (MT)</strong>, and <strong>New Hampshire (NH)</strong>—charge 0% statewide general sales tax (while Alaska allows local municipal sales tax in certain jurisdictions). For digital subscriptions billed via Stripe such as Claude Pro, Cursor, ChatGPT Plus, or cloud developer accounts, understanding state tax rates and timezone consistency prevents unexpected 7%–10% tax surcharges and balance-shortfall declines.',
+      'Use the interactive selector above to copy standard reference ZIP codes, cities, area codes, and IANA timezones. When your current exit IP geolocates to a US timezone (<code>America/Los_Angeles</code>, <code>America/New_York</code>, or <code>America/Denver</code>), the tool automatically highlights the matching 0% tax state so your exit IP region and browser clock stay consistent.',
+      'Before completing checkout, confirm your top scan shows 100/100 with zero datacenter ASN flags and zero WebRTC leaks. If your IP is flagged, switch to a clean <a href="/go/proxy?from=us-tax-free-zip" target="_blank" rel="noopener sponsored">Static Residential ISP IP</a> (code <code>GXQVUA_081067</code>) paired with an <a href="/go/adspower?from=us-tax-free-zip" target="_blank" rel="noopener sponsored">isolated browser container</a> (code <code>YtPJkN</code>).'
+    ]
+  },
+  {
+    slug: 'chatgpt-captcha-loop',
+    zhSlug: 'chatgpt-captcha-loop',
+    navLabel: 'ChatGPT CAPTCHA Loop',
+    title: 'ChatGPT Endless CAPTCHA Loop & Model Downgrade Check | envguard.dev',
+    description: 'Stuck in Cloudflare or Arkose CAPTCHA loops on ChatGPT, or noticing sudden response quality downgrades? Scan your exit IP ASN, WebRTC leak, and browser automation signals in 3 seconds.',
+    h1: 'ChatGPT Endless CAPTCHA Loop or Quality Downgrade? Scan Your IP Reputation',
+    guideTitle: 'Why Paid ChatGPT Plus Accounts Still Hit CAPTCHA Loops on Shared Nodes',
+    paragraphs: [
+      'Encountering Cloudflare or Arkose puzzles on every ChatGPT prompt—or noticing sudden degraded responses even on a paid Plus plan—almost always points to a low-reputation exit IP. Shared VPN gateways and cloud datacenter ranges carry heavy automated traffic, causing risk engines to challenge every session or route traffic through restricted capacity.',
+      'Browser-side signals compound the issue: WebRTC leaking an extra public IP, automation markers such as <code>navigator.webdriver</code>, or aggressive script extensions routinely keep accounts trapped in verification loops even after clearing cookies.',
+      'Run the live diagnostic above to see whether your exit IP is flagged as hosting/VPN or if WebRTC/hardware signals are firing. Moving your primary account to a dedicated <a href="/go/proxy?from=chatgpt-captcha-loop" target="_blank" rel="noopener sponsored">Static Residential ISP IP</a> (code <code>GXQVUA_081067</code>) inside a clean <a href="/go/adspower?from=chatgpt-captcha-loop" target="_blank" rel="noopener sponsored">isolated browser container</a> (code <code>YtPJkN</code>) eliminates the shared-subnet reputation trigger.'
+    ]
   }
 ];
 
@@ -227,6 +298,10 @@ function renderZhStaticBase(template) {
     '<p class="privacy" data-i18n="footnote">Some links are affiliate links. The score is a reference, not a guarantee. IP data from ipapi.is, WebRTC via Google STUN, hardware checked locally.</p>',
     '<p class="privacy" data-i18n="footnote">部分链接为联盟推广链接。分数仅供参考，不作保证。IP 数据来自 ipapi.is，WebRTC 使用 Google STUN，硬件在本地检测。</p>'
   );
+  html = html.replace(
+    '<nav class="legal-links" aria-label="Site information"><a href="/about/">About &amp; Contact</a><span aria-hidden="true">·</span><a href="/privacy/">Privacy Policy &amp; Disclaimer</a><span aria-hidden="true">·</span><a href="/zh/">中文版</a></nav>',
+    '<nav class="legal-links" aria-label="站点信息"><a href="/zh/about/">关于与联系</a><span aria-hidden="true">·</span><a href="/zh/privacy/">隐私政策与免责声明</a><span aria-hidden="true">·</span><a href="/">English</a></nav>'
+  );
   html = html.replace('<h2 data-i18n="manualCopy">Press ⌘C / Ctrl+C to copy</h2>', '<h2 data-i18n="manualCopy">按 ⌘C / Ctrl+C 复制</h2>');
   html = html.replace('<button id="close-dialog" class="button" type="button" data-i18n="close">Close</button>', '<button id="close-dialog" class="button" type="button" data-i18n="close">关闭</button>');
   html = html.replace('<h2 data-i18n="cardDialogTitle">Share result image (no IP)</h2>', '<h2 data-i18n="cardDialogTitle">分享检测结果图（不含 IP）</h2>');
@@ -286,6 +361,14 @@ function renderInteractiveTool(tool, lang = 'zh') {
 </section>`;
   }
   if (tool === 'tax-free') {
+    if (lang === 'en') {
+      return `<section class="panel tool-panel" data-tool="tax-free" aria-labelledby="tax-tool-title">
+<h2 id="tax-tool-title">Interactive US 0% Sales-Tax Billing Reference (1-Click Copy)</h2>
+<p class="muted">Switch between OR, DE, MT, and NH to copy ZIP codes, cities, reference address formats, and standard IANA timezones. Automatically highlights states matching your current exit IP timezone.</p>
+<div id="tax-tool-tabs" class="tax-tabs" role="tablist" aria-label="US 0% sales-tax states"></div>
+<div id="tax-tool-body"></div>
+</section>`;
+    }
     return `<section class="panel tool-panel" data-tool="tax-free" aria-labelledby="tax-tool-title">
 <h2 id="tax-tool-title">美国 0% 免税州账单地址与邮编交互速查（一键复制）</h2>
 <p class="muted">切换 4 个常用 0% 消费税州，一键复制邮编、城市、参考账单格式与标准时区；若当前出口为美国 IP，将自动标注「✓ 匹配当前出口时区」。</p>
@@ -402,6 +485,203 @@ function renderZhLandingPage(zhBase, page) {
   return html;
 }
 
+export const LEGAL_PAGES = [
+  {
+    outPath: 'public/privacy/index.html',
+    url: `${ORIGIN}/privacy/`,
+    enUrl: `${ORIGIN}/privacy/`,
+    zhUrl: `${ORIGIN}/zh/privacy/`,
+    lang: 'en',
+    title: 'Privacy Policy & Disclaimer | AI Env Guard',
+    description: 'How AI Env Guard (envguard.dev) handles IP diagnostics, local WebRTC/WebGL checks, privacy-safe sharing, aggregate funnel stats, and affiliate disclosures.',
+    h1: 'Privacy Policy & Disclaimer',
+    homeHref: '/',
+    homeLabel: 'AI Env Guard',
+    altHref: '/zh/privacy/',
+    altLabel: '中文',
+    sections: [
+      {
+        heading: '1. Privacy-First Architecture',
+        paragraphs: [
+          'AI Env Guard (<code>envguard.dev</code>) is designed as a free, no-login network and browser environment diagnostic tool. We do not require user accounts, emails, cookies, or persistent personal identifiers to run diagnostics.',
+          'WebRTC STUN checks, browser timezone comparison, and WebGL/WebDriver hardware checks execute locally inside your browser. When you copy a text report or generate a shareable PNG result image, your real IP address, ASN, geographic location, timezone, language preferences, and GPU identifiers are stripped before output.'
+        ]
+      },
+      {
+        heading: '2. IP Reputation Lookup & Caching',
+        paragraphs: [
+          'To classify exit IP ASN reputation (ISP, business, hosting, VPN/proxy), our Cloudflare Pages Function queries <code>ipapi.is</code> for the requested public IP address and may cache the public IP reputation metadata temporarily (up to 24 hours) to conserve upstream quota. Batch lookup queries are never tied to user accounts or stored in visitor history.'
+        ]
+      },
+      {
+        heading: '3. Aggregate Analytics & Affiliate Disclosure',
+        paragraphs: [
+          'We use privacy-first Cloudflare Web Analytics (cookieless) and aggregate daily counters (scan counts, score ranges, and anonymous channel referral tags) to improve diagnostic accuracy. No raw IP addresses or device fingerprints are saved in our analytics store.',
+          'Some outbound links on this website (such as dedicated Static Residential ISP proxies and browser container tools) are affiliate links marked with <code>rel="sponsored"</code>. We may earn a commission at no extra cost to you if you choose to subscribe through them.'
+        ]
+      },
+      {
+        heading: '4. Diagnostic Disclaimer',
+        paragraphs: [
+          'Scores and risk indicators are technical references based on publicly observable network and browser signals, not guarantees of account approval or payment acceptance by third-party platforms. Please comply with the terms of service of all software, AI platforms, and payment processors you use.'
+        ]
+      }
+    ]
+  },
+  {
+    outPath: 'public/about/index.html',
+    url: `${ORIGIN}/about/`,
+    enUrl: `${ORIGIN}/about/`,
+    zhUrl: `${ORIGIN}/zh/about/`,
+    lang: 'en',
+    title: 'About & Contact | AI Env Guard',
+    description: 'About AI Env Guard (envguard.dev) and open-source companion CLI claude-env-check: honest network, WebRTC, and browser diagnostics for developers.',
+    h1: 'About AI Env Guard & Contact',
+    homeHref: '/',
+    homeLabel: 'AI Env Guard',
+    altHref: '/zh/about/',
+    altLabel: '中文',
+    sections: [
+      {
+        heading: 'What AI Env Guard Does',
+        paragraphs: [
+          'AI Env Guard (<code>envguard.dev</code>) is an independent developer utility for inspecting network reputation (ISP vs datacenter/hosting ASN), WebRTC STUN public IP leaks, IP-to-browser timezone mismatches, and local WebGL/WebDriver signals—all in under 3 seconds without creating an account.',
+          'It is paired with our MIT-licensed, zero-dependency Python 3 CLI diagnostic <a href="https://github.com/fusae/claude-env-check" target="_blank" rel="noopener">claude-env-check</a> so developers can verify that terminal tools and API SDKs share the same clean egress route as their browser.'
+        ]
+      },
+      {
+        heading: 'Design Principles',
+        paragraphs: [
+          '<strong>Honest scoring:</strong> If an upstream IP lookup fails or hits quota, AI Env Guard explicitly marks the check as unavailable rather than fabricating a 100/100 score.',
+          '<strong>Zero-bloat static architecture:</strong> Built with zero frontend runtime dependencies and deployed on Cloudflare Pages for sub-second global loading.'
+        ]
+      },
+      {
+        heading: 'Contact & Bug Reports',
+        paragraphs: [
+          'Found a false positive, ASN misclassification, or feature idea? Open an issue on <a href="https://github.com/fusae/ai-env-guard/issues" target="_blank" rel="noopener">github.com/fusae/ai-env-guard</a> or <a href="https://github.com/fusae/claude-env-check/issues" target="_blank" rel="noopener">github.com/fusae/claude-env-check</a>.'
+        ]
+      }
+    ]
+  },
+  {
+    outPath: 'public/zh/privacy/index.html',
+    url: `${ORIGIN}/zh/privacy/`,
+    enUrl: `${ORIGIN}/privacy/`,
+    zhUrl: `${ORIGIN}/zh/privacy/`,
+    lang: 'zh-CN',
+    title: '隐私政策与免责声明 | AI Env Guard',
+    description: '了解 AI Env Guard（envguard.dev）如何进行本地 WebRTC/WebGL 检测、单 IP 威胁情报查询、脱敏报告分享、匿名聚合统计与联盟链接披露。',
+    h1: '隐私政策与免责声明',
+    homeHref: '/zh/',
+    homeLabel: 'AI Env Guard 中文首页',
+    altHref: '/privacy/',
+    altLabel: 'English',
+    sections: [
+      {
+        heading: '一、隐私优先原则',
+        paragraphs: [
+          'AI Env Guard（<code>envguard.dev</code>）是一款免费、免登录的网络与浏览器环境检测工具。使用本站无需注册账号、提交邮箱或登录任何第三方平台。',
+          'WebRTC 公网泄露检测、浏览器时区对比与 WebGL/WebDriver 硬件信号检查均在你的浏览器本地完成。点击「复制报告（不含 IP）」或「分享」生成结果图时，系统会严格剔除你的真实 IP、ASN、地理位置、时区、语言与显卡标识，仅保留总分与四项状态。'
+        ]
+      },
+      {
+        heading: '二、IP 威胁情报查询与短期缓存',
+        paragraphs: [
+          '为识别出口 IP 或手动输入 IP 的 ASN 类型（运营商 ISP / 商业宽带 / 机房 Hosting / 代理 VPN），服务端会向 <code>ipapi.is</code> 发起单 IP 独立查询，并可能对公开的 IP 分类结果做最长 24 小时的短期缓存以节省上游配额。本站不会将你查询过的 IP 与任何个人身份或浏览历史关联保存。'
+        ]
+      },
+      {
+        heading: '三、匿名聚合统计与联盟推广披露',
+        paragraphs: [
+          '本站使用无 Cookie 的 Cloudflare Web Analytics 及按天聚合的匿名计数（例如总扫描次数、得分段分布与来源渠道标识）来改进检测准确度，统计存储中不包含任何原始 IP 或设备指纹。',
+          '页面中指向部分第三方网络服务或浏览器隔离工具的链接为联盟推广链接（已标注 <code>rel="sponsored"</code>）。若你通过这些链接选购服务，本站可能获得一定比例的推广分成，且不会增加你的任何使用费用。'
+        ]
+      },
+      {
+        heading: '四、免责声明',
+        paragraphs: [
+          '本站提供的环境评分、风控对照表与美国免税州邮编信息仅作为网络诊断与公开税务信息参考，不构成对任何第三方 AI 平台账号状态、订阅审核或支付通道通过率的保证。请在使用各类在线服务时遵守对应平台的服务条款与当地法律法规。'
+        ]
+      }
+    ]
+  },
+  {
+    outPath: 'public/zh/about/index.html',
+    url: `${ORIGIN}/zh/about/`,
+    enUrl: `${ORIGIN}/about/`,
+    zhUrl: `${ORIGIN}/zh/about/`,
+    lang: 'zh-CN',
+    title: '关于 AI Env Guard 与联系方式 | envguard.dev',
+    description: '了解 AI Env Guard（envguard.dev）及配套开源零依赖终端脚本 claude-env-check 的设计理念、检测原理与反馈联系方式。',
+    h1: '关于 AI Env Guard 与联系方式',
+    homeHref: '/zh/',
+    homeLabel: 'AI Env Guard 中文首页',
+    altHref: '/about/',
+    altLabel: 'English',
+    sections: [
+      {
+        heading: '我们在做什么',
+        paragraphs: [
+          'AI Env Guard（<code>envguard.dev</code>）是一个面向开发者与 AI 工具用户的免费、免登录网络与浏览器环境体检工具，帮助你在 3 秒内看清出口 IP ASN 归属（住宅 ISP vs 机房/代理）、WebRTC STUN 公网 IP 泄露、出口与系统时区一致性，以及本地浏览器自动化/显卡信号。',
+          '同时我们维护了 MIT 协议开源的零依赖 Python 3 终端自检脚本 <a href="https://github.com/fusae/claude-env-check" target="_blank" rel="noopener">claude-env-check</a>，用于排查终端 CLI（如 Claude Code、Codex CLI、API SDK）绕过浏览器代理直连导致的地区报错。'
+        ]
+      },
+      {
+        heading: '核心坚持',
+        paragraphs: [
+          '<strong>诚实打分，绝不伪造绿灯</strong>：当上游威胁情报查询不可用或超时，本站会明确标示「未检测」且不给出虚高 100 分。',
+          '<strong>极速零依赖</strong>：纯静态前端零第三方追踪脚本，依托 Cloudflare Pages 全球边缘网络秒开。'
+        ]
+      },
+      {
+        heading: '问题反馈与联系',
+        paragraphs: [
+          '如果你发现 ASN 误判、功能建议或希望交流排错经验，欢迎直接在开源仓库提交 Issue：<a href="https://github.com/fusae/ai-env-guard/issues" target="_blank" rel="noopener">github.com/fusae/ai-env-guard</a> 或 <a href="https://github.com/fusae/claude-env-check/issues" target="_blank" rel="noopener">github.com/fusae/claude-env-check</a>。'
+        ]
+      }
+    ]
+  }
+];
+
+function renderLegalPage(page) {
+  const isZh = page.lang === 'zh-CN';
+  const navBack = isZh
+    ? `<nav class="breadcrumb" aria-label="面包屑导航"><a href="/zh/">AI Env Guard 中文首页</a><span>/</span><span>${page.h1}</span></nav>`
+    : `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">AI Env Guard</a><span>/</span><span>${page.h1}</span></nav>`;
+  const bodyHtml = page.sections
+    .map(s => `<section><h2>${s.heading}</h2>${s.paragraphs.map(p => `<p>${p}</p>`).join('')}</section>`)
+    .join('\n');
+  const footerNav = isZh
+    ? `<nav class="legal-links" aria-label="站点信息"><a href="/zh/">返回检测首页</a><span aria-hidden="true">·</span><a href="/zh/about/">关于与联系</a><span aria-hidden="true">·</span><a href="/zh/privacy/">隐私政策与免责声明</a></nav>`
+    : `<nav class="legal-links" aria-label="Site information"><a href="/">Back to Scanner</a><span aria-hidden="true">·</span><a href="/about/">About &amp; Contact</a><span aria-hidden="true">·</span><a href="/privacy/">Privacy Policy &amp; Disclaimer</a></nav>`;
+
+  return `<!doctype html>
+<html lang="${page.lang}">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${page.title}</title>
+<meta name="description" content="${escapeAttr(page.description)}">
+<link rel="canonical" href="${page.url}">
+<link rel="alternate" hreflang="en" href="${page.enUrl}">
+<link rel="alternate" hreflang="zh-CN" href="${page.zhUrl}">
+<link rel="alternate" hreflang="x-default" href="${page.enUrl}">
+<meta name="theme-color" content="#080e19" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)"><meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="/assets/styles.css?v=8">
+</head>
+<body>
+<main class="shell">
+<header class="masthead"><a class="brand" href="${page.homeHref}" aria-label="${page.homeLabel}"><span class="brand-mark" aria-hidden="true">⌁</span> AI ENV GUARD</a><a class="button subtle" href="${page.altHref}">${page.altLabel}</a></header>
+${navBack}
+<section class="intro"><h1>${page.h1}</h1></section>
+<article class="panel legal-article">
+${bodyHtml}
+</article>
+${footerNav}
+</main>
+</body></html>`;
+}
+
 function buildSitemap(lastmod) {
   const entries = [
     {
@@ -444,6 +724,15 @@ function buildSitemap(lastmod) {
             { lang: 'zh-CN', href: `${ORIGIN}/zh/${p.slug}/` },
             { lang: 'x-default', href: `${ORIGIN}/zh/${p.slug}/` }
           ]
+    })),
+    ...LEGAL_PAGES.map(p => ({
+      loc: p.url,
+      priority: '0.4',
+      alternates: [
+        { lang: 'en', href: p.enUrl },
+        { lang: 'zh-CN', href: p.zhUrl },
+        { lang: 'x-default', href: p.enUrl }
+      ]
     }))
   ];
 
@@ -552,13 +841,19 @@ async function main() {
     await writeFile(path.join(outDir, 'index.html'), renderZhLandingPage(zhBase, page), 'utf8');
   }
 
+  // 2.5 Build EN/ZH privacy & about compliance pages
+  for (const page of LEGAL_PAGES) {
+    await mkdir(path.dirname(page.outPath), { recursive: true });
+    await writeFile(page.outPath, renderLegalPage(page), 'utf8');
+  }
+
   // 3. Generate sitemap.xml, llms.txt, llms-full.txt
   const today = new Date().toISOString().slice(0, 10);
   await writeFile('public/sitemap.xml', buildSitemap(today), 'utf8');
   await writeFile('public/llms.txt', buildLlmsTxt(), 'utf8');
   await writeFile('public/llms-full.txt', buildLlmsFullTxt(), 'utf8');
 
-  console.log(`BUILT: ${LANDING_PAGES.length} EN pages + 1 ZH home + ${ZH_LANDING_PAGES.length} ZH landing pages + sitemap.xml + llms.txt + llms-full.txt (${today})`);
+  console.log(`BUILT: ${LANDING_PAGES.length} EN pages + 1 ZH home + ${ZH_LANDING_PAGES.length} ZH landing pages + ${LEGAL_PAGES.length} legal pages + sitemap.xml + llms.txt + llms-full.txt (${today})`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
