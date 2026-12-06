@@ -170,7 +170,7 @@ function renderZhStaticBase(template) {
   html = html.replace('<span class="idle" data-i18n="rescan">Run again</span>', '<span class="idle" data-i18n="rescan">重新检测</span>');
   html = html.replace('<span class="busy-text" aria-hidden="true" data-i18n="scanning">Checking…</span>', '<span class="busy-text" aria-hidden="true" data-i18n="scanning">检测中…</span>');
   html = html.replace('<span class="idle" data-i18n="copyReport">Copy report (no IP)</span>', '<span class="idle" data-i18n="copyReport">复制报告（不含 IP）</span>');
-  html = html.replace('<span class="idle" data-i18n="saveCard">Share image (no IP)</span>', '<span class="idle" data-i18n="saveCard">分享结果图（不含 IP）</span>');
+  html = html.replace('<span class="idle" data-i18n="saveCard">Share</span>', '<span class="idle" data-i18n="saveCard">分享</span>');
   html = html.replace('<span class="done-text" aria-hidden="true" data-i18n="cardSaved">Ready ✓</span>', '<span class="done-text" aria-hidden="true" data-i18n="cardSaved">已生成 ✓</span>');
   html = html.replace(/<span class="done-text" aria-hidden="true" data-i18n="copied">Copied ✓<\/span>/g, '<span class="done-text" aria-hidden="true" data-i18n="copied">已复制 ✓</span>');
   html = html.replace(

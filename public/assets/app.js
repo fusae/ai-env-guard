@@ -1,6 +1,6 @@
-import { chooseLanguage, translate } from './i18n.js?v=6';
-import { assess, buildReport, detectHardware, detectWebRTC } from './diagnostics.js?v=6';
-import { buildActionPlan, buildScorecardModel, renderScorecardCanvas } from './scorecard.js?v=6';
+import { chooseLanguage, translate } from './i18n.js?v=7';
+import { assess, buildReport, detectHardware, detectWebRTC } from './diagnostics.js?v=7';
+import { buildActionPlan, buildScorecardModel, renderScorecardCanvas } from './scorecard.js?v=7';
 
 const $ = id => document.getElementById(id);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
