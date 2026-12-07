@@ -147,8 +147,22 @@ test('stats endpoint fails closed without STATS_TOKEN and aggregates channel fun
   });
   await Promise.all(pending.splice(0));
 
+  // Bot / crawler requests to /go/* must still 302 but never pollute STATS_KV or Feishu.
+  const botResp = await goRedirect({
+    request: Object.assign(new Request('https://example.test/go/proxy?from=claude-account-disabled', {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)' }
+    }), { cf: { country: 'US' } }),
+    params: { target: 'proxy' },
+    env,
+    waitUntil
+  });
+  assert.equal(botResp.status, 302);
+  await Promise.all(pending.splice(0));
+
   await goRedirect({
-    request: Object.assign(new Request('https://example.test/go/proxy?from=action-plan-ip&ref=zhihu_q1'), { cf: { country: 'US' } }),
+    request: Object.assign(new Request('https://example.test/go/proxy?from=action-plan-ip&ref=zhihu_q1', {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36' }
+    }), { cf: { country: 'US' } }),
     params: { target: 'proxy' },
     env,
     waitUntil
