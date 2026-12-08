@@ -683,7 +683,9 @@ function renderLegalPage(page) {
 <link rel="alternate" hreflang="zh-CN" href="${page.zhUrl}">
 <link rel="alternate" hreflang="x-default" href="${page.enUrl}">
 <meta name="theme-color" content="#080e19" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)"><meta name="color-scheme" content="dark light">
+<meta name="google-adsense-account" content="ca-pub-6710247613078096">
 <link rel="stylesheet" href="/assets/styles.css?v=9">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6710247613078096" crossorigin="anonymous"></script>
 </head>
 <body>
 <main class="shell">

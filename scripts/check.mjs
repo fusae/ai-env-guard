@@ -15,7 +15,10 @@ assert(html.includes('id="geo-knowledge-matrix"'), 'Missing static GEO knowledge
 assert(html.includes('hreflang="zh-CN"'), 'Missing zh-CN hreflang on root index');
 assert(html.includes('hreflang="en"'), 'Missing en hreflang on root index');
 
-for (const file of ['public/robots.txt', 'public/llms.txt', 'public/llms-full.txt', 'public/sitemap.xml', 'public/assets/scorecard.js', 'public/assets/tools.js', 'public/assets/wechat-qr.jpg']) await access(file);
+for (const file of ['public/robots.txt', 'public/ads.txt', 'public/llms.txt', 'public/llms-full.txt', 'public/sitemap.xml', 'public/assets/scorecard.js', 'public/assets/tools.js', 'public/assets/wechat-qr.jpg']) await access(file);
+const adsTxt = await readFile('public/ads.txt', 'utf8');
+assert(adsTxt.includes('pub-6710247613078096'), 'Missing AdSense publisher ID in ads.txt');
+assert(html.includes('ca-pub-6710247613078096'), 'Missing AdSense verification snippet on index.html');
 assert(html.includes('id="card-btn"'), 'Missing PNG scorecard button');
 assert(html.includes('id="card-dialog"'), 'Missing PNG scorecard dialog');
 assert(html.includes('id="action-plan"'), 'Missing dynamic action plan section');

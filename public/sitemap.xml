@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://envguard.dev/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/"/>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/claude-ban-check/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/claude-ban-check/"/>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/stripe-decline-check/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/stripe-decline-check/"/>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/claude-code-proxy-test/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/claude-code-proxy-test/"/>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/isp-vs-datacenter-ip/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/isp-vs-datacenter-ip/"/>
@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/ip-lookup/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/ip-lookup/"/>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/claude-account-disabled/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/claude-account-disabled/"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/openai-unsupported-region/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/openai-unsupported-region/"/>
@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/stripe-card-declined/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/stripe-card-declined/"/>
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/us-tax-free-zip/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/us-tax-free-zip/"/>
@@ -101,7 +101,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/chatgpt-captcha-loop/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/chatgpt-captcha-loop/"/>
@@ -110,7 +110,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/claude-ban-check/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/claude-ban-check/"/>
@@ -119,7 +119,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/stripe-decline-check/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/stripe-decline-check/"/>
@@ -128,7 +128,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/claude-code-proxy-test/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/claude-code-proxy-test/"/>
@@ -137,7 +137,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/isp-vs-datacenter-ip/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/isp-vs-datacenter-ip/"/>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/chatgpt-downgrade-check/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/chatgpt-downgrade-check/"/>
@@ -154,7 +154,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/cursor-region-ban-check/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/cursor-region-ban-check/"/>
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/gemini-region-check/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/gemini-region-check/"/>
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/webrtc-ip-leak-test/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/webrtc-ip-leak-test/"/>
@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/proxy-purity-check/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/proxy-purity-check/"/>
@@ -186,7 +186,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/fingerprint-browser-check/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/fingerprint-browser-check/"/>
@@ -194,7 +194,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/claude-account-disabled/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/claude-account-disabled/"/>
@@ -203,7 +203,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/openai-unsupported-region/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/openai-unsupported-region/"/>
@@ -212,7 +212,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/stripe-card-declined/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/stripe-card-declined/"/>
@@ -221,7 +221,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/us-tax-free-zip/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/us-tax-free-zip/"/>
@@ -230,7 +230,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/chatgpt-captcha-loop/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/chatgpt-captcha-loop/"/>
@@ -239,7 +239,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/ip-lookup/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://envguard.dev/zh/ip-lookup/"/>
@@ -248,7 +248,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/privacy/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/privacy/"/>
@@ -257,7 +257,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/about/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/about/"/>
@@ -266,7 +266,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/privacy/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/privacy/"/>
@@ -275,7 +275,7 @@
   </url>
   <url>
     <loc>https://envguard.dev/zh/about/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://envguard.dev/about/"/>
